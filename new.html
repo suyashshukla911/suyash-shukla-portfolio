@@ -1512,6 +1512,90 @@ MOBILE
             transform: translate(-50%, 0);
         }
 
+        /* ================= SECURITY → PHANTOM-DROID ================= */
+        /* Same interaction language as SOFTWARE and AI: hovering SECURITY
+           reveals the live-demo action without changing layout. */
+        .system-node-security {
+            z-index: 5;
+        }
+
+        .security-play-hint {
+            position: absolute;
+            left: 50%;
+            bottom: calc(100% + 14px);
+            transform: translate(-50%, 7px);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: max-content;
+            max-width: min(300px, calc(100vw - 40px));
+            padding: 9px 12px;
+            border: 1px solid rgba(93, 231, 255, .46);
+            border-radius: 10px;
+            background: rgba(7, 10, 15, .94);
+            color: #F4F8FA;
+            box-shadow: 0 16px 34px rgba(0, 0, 0, .34), 0 0 0 1px rgba(93, 231, 255, .06) inset;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            white-space: nowrap;
+            overflow: hidden;
+            font: 600 .63rem var(--font-mono);
+            letter-spacing: .075em;
+            text-transform: uppercase;
+            z-index: 20;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+        }
+
+        .security-play-hint::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -6px;
+            width: 10px;
+            height: 10px;
+            transform: translateX(-50%) rotate(45deg);
+            background: rgba(7, 10, 15, .94);
+            border-right: 1px solid rgba(93, 231, 255, .30);
+            border-bottom: 1px solid rgba(93, 231, 255, .30);
+        }
+
+        .security-play-hint-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #5DE7FF;
+            box-shadow: 0 0 0 4px rgba(93, 231, 255, .09), 0 0 12px rgba(93, 231, 255, .32);
+            flex: 0 0 auto;
+        }
+
+        .security-play-hint-arrow {
+            color: #5DE7FF;
+            font-size: .82rem;
+            line-height: 1;
+        }
+
+        .system-node-security:hover .security-play-hint,
+        .system-node-security:focus-visible .security-play-hint {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, 0);
+        }
+
+        @media (max-width: 760px) {
+            .security-play-hint {
+                left: 50%;
+                bottom: calc(100% + 10px);
+                padding: 8px 10px;
+                font-size: .56rem;
+                letter-spacing: .06em;
+                max-width: min(260px, calc(100vw - 28px));
+            }
+        }
+
         /* Keep the hint usable on narrow screens without affecting the row. */
         @media (max-width: 760px) {
             .software-play-hint {
@@ -2317,6 +2401,17 @@ MOBILE
             font-family: var(--font-mono);
             font-size: 0.75rem;
             color: var(--text-muted);
+        }
+
+        .cyber-demo-note {
+            margin-top: auto;
+            padding-top: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            line-height: 1.5;
+            letter-spacing: 0.03em;
+            color: var(--cyan);
+            text-transform: uppercase;
         }
 
         @media (max-width:900px) {
@@ -5741,9 +5836,15 @@ MOBILE
 
                         <span class="system-line">→</span>
 
-                        <button class="system-node" data-system="security" type="button">
+                        <button class="system-node system-node-security" data-system="security" type="button"
+                            aria-label="Cybersecurity — open Phantom-Droid live demo in two tabs">
                             <span class="system-dot"></span>
-                            SECURITY
+                            <span>SECURITY</span>
+                            <span class="security-play-hint" aria-hidden="true">
+                                <span class="security-play-hint-dot"></span>
+                                <span>OPEN CYBERSECURITY DEMO</span>
+                                <span class="security-play-hint-arrow">↗</span>
+                            </span>
                         </button>
 
                         <span class="system-line">→</span>
@@ -5880,10 +5981,10 @@ MOBILE
                         </div>
                     </button>
                     <button class="flow-node" type="button" data-flow-target="cyber"
-                        aria-label="Open cybersecurity work">
+                        aria-label="Open cybersecurity work and launch the live Phantom-Droid demo">
                         <div class="flow-dot">06</div>
                         <div>
-                            <h4>Cybersecurity</h4><span>Current specialization · Open cybersecurity projects</span>
+                            <h4>Cybersecurity</h4><span>Current specialization · Live paired demo · Best on PC</span>
                         </div>
                     </button>
                 </div>
@@ -5907,10 +6008,12 @@ MOBILE
                     <p>Classification, forecasting, NLP and applied ML on real datasets.</p>
                     <div class="d-count" data-count="ai"></div>
                 </button>
-                <button class="domain-card" data-domain="cyber">
+                <button class="domain-card" data-domain="cyber"
+                    aria-label="Open cybersecurity projects and launch the live Phantom-Droid demo">
                     <div class="d-icon">◈</div>
                     <h4>Cybersecurity</h4>
                     <p>Network security, vulnerability analysis and secure system design.</p>
+                    <div class="cyber-demo-note">Live paired demo · Opens viewer + sender · Best on PC</div>
                     <div class="d-count" data-count="cyber"></div>
                 </button>
                 <button class="domain-card" data-domain="software">
@@ -7514,6 +7617,10 @@ MOBILE
 
                 renderProjects(domain);
                 document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+
+                if (domain === 'cyber') {
+                    openCybersecurityDemo();
+                }
             });
         });
 
@@ -8436,7 +8543,8 @@ MOBILE
         /* ========================================================
            SYSTEM STACK
            SOFTWARE opens AeroStrike.
-           SECURITY and HARDWARE retain their existing active-state behavior.
+           SECURITY opens the paired Phantom-Droid cybersecurity demo.
+           HARDWARE retains its existing active-state behavior.
            AI is injected and managed by AI/chessmind/portfolio-integration.js.
            ======================================================== */
         const systemNodes = document.querySelectorAll('.system-node');
@@ -9309,6 +9417,140 @@ MOBILE
         openAssociationFromHash();
 
         /* ========================================================
+           PHANTOM-DROID LIVE CYBERSECURITY DEMO
+           One portfolio click opens two coordinated tabs:
+           viewer/receiver + sender. The remote application creates
+           one temporary session and uses its existing consent gates.
+           ======================================================== */
+        /*
+           Phantom-Droid launch contract
+           -----------------------------
+           The CyberQR application itself is left untouched. The portfolio only
+           orchestrates the entry point:
+
+           1. Open the normal CyberQR launcher in TWO tabs so visitors see the
+              same first screen they see when opening the Render URL directly.
+           2. Keep the two tabs on the SAME launch token.
+           3. After a short visual handoff, move tab A into the existing quick
+              host bootstrap and tab B into the existing quick guest bootstrap.
+           4. A repeated click focuses the existing pair instead of creating a
+              second receiver session.
+
+           This does not change QR generation, signaling, WebRTC or consent
+           logic inside Phantom-Droid.
+        */
+        let cyberDemoPair = { host: null, sender: null };
+        let cyberDemoLaunchPending = false;
+
+        function isLiveCyberTab(tab) {
+            try {
+                return Boolean(tab && !tab.closed);
+            } catch {
+                return false;
+            }
+        }
+
+        function focusCyberTab(tab) {
+            if (!isLiveCyberTab(tab)) return;
+            try { tab.focus(); } catch { /* ignore cross-origin focus restrictions */ }
+        }
+
+        function makeCyberLaunchToken() {
+            if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+                return window.crypto.randomUUID().replace(/-/g, '');
+            }
+            if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+                return Array.from(window.crypto.getRandomValues(new Uint8Array(24)))
+                    .map(byte => byte.toString(16).padStart(2, '0')).join('');
+            }
+            return `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`
+                .replace(/[^A-Za-z0-9_-]/g, '')
+                .slice(0, 48);
+        }
+
+        function openCybersecurityDemo() {
+            const demoOrigin = 'https://phantom-droid-screen-share.onrender.com';
+            const launcherUrl = `${demoOrigin}/`;
+            const quickUrl = `${demoOrigin}/cyber/quick.html`;
+
+            /*
+               Do not create a new pair when the current pair is already open.
+               This is the important fix for the "receiver opens again" problem.
+            */
+            if (isLiveCyberTab(cyberDemoPair.host) || isLiveCyberTab(cyberDemoPair.sender)) {
+                focusCyberTab(cyberDemoPair.host);
+                focusCyberTab(cyberDemoPair.sender);
+                return;
+            }
+
+            if (cyberDemoLaunchPending) return;
+            cyberDemoLaunchPending = true;
+
+            const launchToken = makeCyberLaunchToken();
+            const hostUrl = `${quickUrl}#role=host&launch=${encodeURIComponent(launchToken)}`;
+            const senderUrl = `${quickUrl}#role=guest&launch=${encodeURIComponent(launchToken)}`;
+
+            /*
+               First open the real CyberQR home page twice. This restores the
+               familiar "Create viewer session / Join existing session" screen
+               for both tabs instead of jumping straight to host.html.
+            */
+            let hostTab = null;
+            let senderTab = null;
+            try {
+                hostTab = window.open(launcherUrl, '_blank');
+                senderTab = window.open(launcherUrl, '_blank');
+            } catch {
+                hostTab = null;
+                senderTab = null;
+            }
+
+            if (!hostTab || !senderTab) {
+                try { if (hostTab && !hostTab.closed) hostTab.close(); } catch { }
+                try { if (senderTab && !senderTab.closed) senderTab.close(); } catch { }
+                cyberDemoLaunchPending = false;
+                window.setTimeout(() => {
+                    window.alert(
+                        'Phantom-Droid needs two tabs for the live cybersecurity demo. ' +
+                        'Please allow pop-ups for this portfolio site and click Cybersecurity again.'
+                    );
+                }, 60);
+                return;
+            }
+
+            cyberDemoPair = { host: hostTab, sender: senderTab };
+            focusCyberTab(hostTab);
+
+            /*
+               Keep the launcher visible briefly. Then the same two tabs enter
+               the existing secure quick-pair flow using one shared launch token.
+            */
+            window.setTimeout(() => {
+                cyberDemoLaunchPending = false;
+
+                try {
+                    if (isLiveCyberTab(hostTab)) hostTab.location.href = hostUrl;
+                } catch {
+                    // A popup/COOP boundary may block script navigation; the tab
+                    // remains usable and the visitor can continue from the launcher.
+                }
+
+                try {
+                    if (isLiveCyberTab(senderTab)) senderTab.location.href = senderUrl;
+                } catch {
+                    // Same graceful fallback as above.
+                }
+            }, 1400);
+        }
+
+        const securityDemoNode = document.querySelector('.system-node-security');
+        securityDemoNode?.addEventListener('click', () => {
+            document.querySelectorAll('.system-node').forEach(item => item.classList.remove('active'));
+            securityDemoNode.classList.add('active');
+            openCybersecurityDemo();
+        });
+
+        /* ========================================================
            WHO I AM — INTERACTIVE DOMAIN ROUTING
            Electronics -> JET Club association
            Industrial -> Electrical Design & Commissioning experience
@@ -9380,6 +9622,7 @@ MOBILE
                             break;
                         case 'cyber':
                             openProjectDomain('cyber');
+                            openCybersecurityDemo();
                             break;
                     }
                 });
