@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://suyashshukla911-ops.github.io/suyash-shukla-portfolio/sitemap.xml

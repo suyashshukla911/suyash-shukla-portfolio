@@ -951,6 +951,10 @@
           <div class="mode-chip" id="modeChip">YOU · WHITE</div>
         </div>
 
+          <div id="connection" role="status" hidden style="padding:12px;line-height:1.5;white-space:normal">
+            <span id="connectionText"></span>
+            <button type="button" class="btn primary" id="retry" hidden>Retry</button>
+          </div>
         <div class="board-shell">
           <div id="board" class="board" role="grid" aria-label="Chess board"></div>
         </div>
@@ -1036,9 +1040,54 @@
       return m;
     }
     async function api(path, body) {
-      const res = await fetch(API + path, { method: body ? 'POST' : 'GET', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
-      const text = await res.text(); let data = {}; try { data = JSON.parse(text) } catch { data = { error: text || 'Empty server response' } }
-      if (!res.ok || data.error) throw new Error(data.error || 'Request failed'); return data;
+      const controller = new AbortController();
+      const notice = $('connection'), retry = $('retry');
+      const show = text => {
+        $('connectionText').textContent = text;
+        notice.hidden = false;
+      };
+      const slow = setTimeout(() => show('The chess engine may be waking up. Waiting for a response…'), 5000);
+      const timeout = setTimeout(() => controller.abort(), 30000);
+      let res, data;
+      try {
+        res = await fetch(API + path, {
+          method: body ? 'POST' : 'GET',
+          headers: body ? { 'Content-Type': 'application/json' } : {},
+          body: body ? JSON.stringify(body) : undefined,
+          cache: 'no-store', signal: controller.signal
+        });
+        if (res.ok) data = await res.json();
+      } catch {
+        // Offline, timed out or received an HTML service wake-up page.
+      } finally {
+        clearTimeout(slow);
+        clearTimeout(timeout);
+      }
+      if (data) {
+        notice.hidden = true;
+        if (data.error) throw new Error(data.error);
+        $('statusText').textContent = 'ENGINE READY';
+        $('status').classList.add('ok');
+        return data;
+      }
+      if (res && res.status >= 400 && res.status < 500 && ![408,429].includes(res.status)) {
+        notice.hidden = true;
+        throw new Error('The engine rejected the request. Try a new game.');
+      }
+      const limited = res?.status === 429;
+      $('status').classList.remove('ok');
+      $('statusText').textContent = limited ? 'RATE LIMITED' : 'ENGINE UNAVAILABLE';
+      show(limited ? 'Too many requests (429). Wait a minute, then retry.'
+                   : 'The chess server may be asleep or offline. Wait a moment, then retry.');
+      retry.hidden = false;
+      const controls = [...document.querySelectorAll('button:not(:disabled)')].filter(el => el !== retry);
+      controls.forEach(el => el.disabled = true);
+      // Preserve the pending move. Only a deliberate click starts another request.
+      await new Promise(resolve => retry.addEventListener('click', resolve, {once:true}));
+      controls.forEach(el => el.disabled = false);
+      retry.hidden = true;
+      show('Reconnecting…');
+      return api(path, body);
     }
     function sideFromPiece(piece) { return /[A-Z]/.test(piece) ? 'white' : 'black' }
     function ownPiece(piece, side) { return piece && sideFromPiece(piece) === side }
