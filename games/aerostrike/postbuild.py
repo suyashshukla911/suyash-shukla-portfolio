@@ -24,6 +24,9 @@ end_marker = "<!-- AEROSTRIKE_WEB_AUDIO_END -->"
 block = f"\n{start_marker}\n<script>\n{manager}\n</script>\n{end_marker}\n"
 
 html = INDEX.read_text(encoding="utf-8")
+# Keep BrowserFS outside the generated build directory so rebuilds retain it.
+html = html.replace("https://pygame-web.github.io/cdn/0.9.3//browserfs.min.js",
+                    "../../vendor/browserfs-1.4.3/browserfs.min.js")
 start = html.find(start_marker)
 end = html.find(end_marker)
 if start != -1 and end != -1:

@@ -37,7 +37,11 @@
         }
         function refreshMediaUI() {
             const hero = getMedia('hero'), heroImg = document.getElementById('heroPhoto');
-            if (heroImg) heroImg.src = hero || 'media/images/profile.webp';
+            if (heroImg) {
+                const source = heroImg.parentElement.querySelector('source');
+                source.media = hero ? 'not all' : '(max-width: 700px)';
+                heroImg.src = hero || 'media/images/profile.webp';
+            }
             ['hero', 'about'].forEach(key => { const box = document.getElementById('preview-' + key); if (!box) return; const img = getMedia(key); box.innerHTML = img ? `<img src="${img}" alt="${key} portfolio image">` : '<span class="media-placeholder">No image yet</span>'; });
             const select = document.getElementById('mediaProjectSelect'), preview = document.getElementById('preview-project');
             if (select && preview) { const img = getMedia('project:' + select.value); preview.innerHTML = img ? `<img src="${img}" alt="Project image preview">` : '<span class="media-placeholder">No image yet</span>'; }
@@ -114,11 +118,11 @@
             };
 
             const cursorObserver = new MutationObserver(syncModalCursor);
-            cursorObserver.observe(document.body, {
-                subtree: true,
-                attributes: true,
-                attributeFilter: ['class']
-            });
+            for (const selector of modalSelectors) {
+                cursorObserver.observe(document.querySelector(selector), {
+                    attributes: true, attributeFilter: ['class']
+                });
+            }
 
             syncModalCursor();
         })();
@@ -1279,6 +1283,9 @@
         systemNodes.forEach(node => {
             node.addEventListener('click', () => {
                 systemNodes.forEach(item => item.classList.remove('active'));
+                if (node.dataset.system === 'hardware') {
+                    document.querySelector('[data-domain="automation"]').click();
+                }
                 if (node === softwareNode) {
                     openAeroStrike();
                     return;
@@ -2159,6 +2166,9 @@
 
         function openCybersecurityDemo() {
             if (!confirm("This screen-sharing demo opens two tabs on a third-party service. If you grant permission, the receiving tab can see the content you select. Choose a non-sensitive tab and use Stop sharing to end the session. Continue?")) return;
+            const help = document.getElementById('pairHelp');
+            help.hidden = false;
+            help.scrollIntoView({block:'nearest',behavior:'instant'});
             const demoOrigin = 'https://phantom-droid-screen-share.onrender.com';
             const launcherUrl = `${demoOrigin}/`;
             const quickUrl = `${demoOrigin}/cyber/quick.html`;
@@ -2233,6 +2243,10 @@
             }, 1400);
         }
 
+        document.getElementById('hidePairHelp').addEventListener('click', () => {
+            document.getElementById('pairHelp').hidden = true;
+            securityDemoNode.focus();
+        });
         const securityDemoNode = document.querySelector('.system-node-security');
         securityDemoNode?.addEventListener('click', () => {
             document.querySelectorAll('.system-node').forEach(item => item.classList.remove('active'));
@@ -2333,7 +2347,7 @@
             if (!aiNode || !modal || !frame || !close) return;
             const url = () => window.location.protocol === 'file:'
                 ? 'http://127.0.0.1:8080/AI/chessmind/web/index.html'
-                : new URL(frame.dataset.src || 'AI/chessmind/web/index.html?v=20260921-2', document.baseURI).href;
+                : new URL(frame.dataset.src || 'AI/chessmind/web/index.html?v=20261227-1', document.baseURI).href;
             function openChessMind() {
                 lastFocused = document.activeElement;
                 const src = url();

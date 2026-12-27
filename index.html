@@ -20,13 +20,17 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Suyash Shukla","url":"https://suyashshukla911-ops.github.io/suyash-shukla-portfolio/","sameAs":["https://github.com/suyashshukla911-ops","https://www.linkedin.com/in/suyash-shukla-765245333/"]}</script>
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%23070A0F%22/><circle cx=%2250%22 cy=%2250%22 r=%2214%22 fill=%22%235DE7FF%22/><circle cx=%2222%22 cy=%2230%22 r=%226%22 fill=%22%239B8CFF%22/><circle cx=%2278%22 cy=%2270%22 r=%226%22 fill=%22%235DE7FF%22/><line x1=%2250%22 y1=%2250%22 x2=%2222%22 y2=%2230%22 stroke=%22%235DE7FF%22 stroke-width=%223%22/><line x1=%2250%22 y1=%2250%22 x2=%2278%22 y2=%2270%22 stroke=%22%235DE7FF%22 stroke-width=%223%22/></svg>">
-    <link rel="preload" as="image" href="media/images/profile.webp" fetchpriority="high">
+    <link rel="preload" as="image" media="(max-width: 700px)" href="media/images/profile-mobile.webp" fetchpriority="high">
+    <link rel="preload" as="image" media="(min-width: 701px)" href="media/images/profile.webp" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=optional"
         rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="portfolio.css">
+    <link rel="stylesheet" href="sections.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="sections.css"></noscript>
+    <link rel="stylesheet" href="theme.css">
 </head>
 
 <body>
@@ -117,7 +121,7 @@
             </div>
             <div class="chessmind-frame-wrap">
                 <iframe class="chessmind-frame" id="chessmindFrame" title="ChessMind AI" allow="fullscreen"
-                    allowfullscreen loading="eager" data-src="AI/chessmind/web/index.html?v=20260921-2"></iframe>
+                    allowfullscreen loading="eager" data-src="AI/chessmind/web/index.html?v=20261227-1"></iframe>
             </div>
         </div>
     </div>
@@ -183,6 +187,12 @@
                             </span>
                         </button>
                     </div>
+                    <aside id="pairHelp" hidden role="status">
+                        <strong>Screen sharing opens in two tabs.</strong>
+                        If pairing stalls, complete any browser checks in both tabs. If that fails, close both tabs, allow pop-ups and try Security again.
+                        If the service is unavailable, <a href="#labs">try the local traffic simulation</a>.
+                        <button type="button" id="hidePairHelp">Dismiss</button>
+                    </aside>
                     <div class="hero-cta">
                         <a href="#work" class="btn btn-primary">Explore my work</a>
                         <a href="assets/resume/Suyash-Shukla-Resume.pdf" class="btn btn-ghost"
@@ -196,7 +206,10 @@
                     <div class="portrait-orbit orbit-one"></div>
                     <div class="portrait-orbit orbit-two"></div>
                     <div class="portrait-glow"></div>
-                    <img id="heroPhoto" width="1280" height="853" fetchpriority="high" src="media/images/profile.webp" alt="Suyash Shukla">
+                    <picture>
+                        <source media="(max-width: 700px)" srcset="media/images/profile-mobile.webp">
+                        <img id="heroPhoto" width="1280" height="853" fetchpriority="high" src="media/images/profile.webp" alt="Suyash Shukla">
+                    </picture>
                     <div class="portrait-caption"><span>PROFILE / 2026</span><span>ENGINEER · BUILDER</span></div>
                 </div>
                 <div class="hero-side-copy">
@@ -701,7 +714,7 @@
         <div class="modal" id="modalContent" aria-label="Project case study" role="dialog" aria-modal="true"></div>
     </div>
 
-    <script src="portfolio-data.js"></script>
-    <script src="portfolio.js"></script>
+    <script defer fetchpriority="low" src="portfolio-data.js"></script>
+    <script defer fetchpriority="low" src="portfolio.js"></script>
 </body>
 </html>
