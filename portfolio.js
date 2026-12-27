@@ -580,6 +580,7 @@
         });
 
         EXPERIENCE.forEach((e, i) => {
+            e.evidence = certificatesByRole[e.slug] || [];
             const item = document.createElement('div');
             item.className = 'tl-item' + (e.current ? ' current' : '');
             item.dataset.experienceSlug = e.slug;
@@ -592,7 +593,7 @@
             <div class="tl-head" data-toggle>
                 <div class="experience-open-target" role="button" tabindex="0"
                      aria-label="Expand ${e.company} experience">
-                    <h4>${e.role}</h4>
+                    <h3>${e.role}</h3>
                     <div class="role-loc">${e.company}</div>
                     <div class="experience-open-hint">View role and photos ↗</div>
                 </div>
@@ -731,6 +732,15 @@
 
             }
 
+            for (const certificate of e.evidence) {
+                const link = document.createElement('a');
+                link.href = certificate.file;
+                link.textContent = certificate.label + ' ↗';
+                link.className = 'btn btn-ghost btn-sm';
+                link.target = '_blank';
+                link.rel = 'noopener';
+                item.querySelector('.tl-body-inner').append(link);
+            }
             timelineList.appendChild(item);
         });
 
@@ -741,7 +751,7 @@
         SKILLS.forEach(s => {
             const div = document.createElement('div');
             div.className = 'skill-cluster' + (s.cls ? ' ' + s.cls : '');
-            div.innerHTML = `<h4><span class="sw"></span>${s.name}</h4>
+            div.innerHTML = `<h3><span class="sw"></span>${s.name}</h3>
                 <div class="skill-groups">${(s.groups || []).map(group => `
                     <div class="skill-group">
                         <div class="skill-group-title">${group.title}</div>
@@ -1047,10 +1057,10 @@
         (function heroCanvas() {
             const canvas = document.getElementById('heroCanvas');
             const ctx = canvas.getContext('2d');
-            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches;
             let w, h, dpr;
             let nodes = [];
-            const NODE_COUNT = 46;
+            const NODE_COUNT = window.innerWidth < 700 ? 20 : 46;
             let mouse = { x: -9999, y: -9999 };
 
             function resize() {
@@ -1982,6 +1992,7 @@
         }
 
         async function openAssociationDetail(item, updateHash = false) {
+            document.getElementById('associationsArchive').open = true;
             currentAssociation = item;
 
             associationDetailKicker.textContent = item.badge;
@@ -2243,6 +2254,7 @@
             if (!flowNodes.length) return;
 
             const scrollToExperience = slug => {
+                document.getElementById('experienceArchive').open = true;
                 const entry = document.querySelector(`.tl-item[data-experience-slug="${slug}"]`);
                 if (!entry) return;
 
@@ -2406,6 +2418,25 @@ function loadDemo(frame, url) {
             if (frame.contentDocument && !frame.contentDocument.body?.childElementCount) return unavailable();
         } catch { return unavailable(); }
         status.remove();
+        if (frame.id === 'aerostrikeFrame') {
+            setTimeout(() => {
+                if (frame.getAttribute('src') !== url || wrap.querySelector('.demo-message')) return;
+                const transfer = frame.contentDocument?.getElementById('transfer');
+                if (transfer?.getClientRects().length && frame.contentDocument.body.innerText.includes('Loading, please wait')) {
+                    const notice = document.createElement('div');
+                    notice.className = 'demo-message demo-delay';
+                    notice.textContent = 'Pinball is still loading. Check your connection or reopen the demo to retry.';
+                    notice.setAttribute('role','status');
+                    wrap.append(notice);
+                    const timer = setInterval(() => {
+                        if (!notice.isConnected || !transfer.getClientRects().length || frame.getAttribute('src') !== url) {
+                            notice.remove();
+                            clearInterval(timer);
+                        }
+                    }, 1000);
+                }
+            }, 25000);
+        }
     };
     frame.src = url;
 }

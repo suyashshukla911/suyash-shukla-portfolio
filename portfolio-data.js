@@ -341,20 +341,95 @@ const galleries = {
                 category: 'AI / Agentic AI',
                 status: 'Prototype',
                 title: 'Document Classifier & Discrepancy Detector',
-                desc: 'Our hackathon team built a Python prototype to compare three to five PDFs or images. It extracts text, summarizes each file and flags discrepancies for review.',
+                desc: 'I built this Python prototype solo and placed in the top 40 of 700. It compares document summaries and flags discrepancies for review.',
                 tags: ['Python', 'Agentic AI', 'OCR', 'NLP', 'Document Analysis', 'PDF Processing'],
-                overview: 'Our hackathon team built a Python prototype to compare three to five PDFs or images. It extracts text, summarizes each file and flags discrepancies for review.',
+                overview: 'I built this Python prototype solo and placed in the top 40 of 700. It compares document summaries and flags discrepancies for review.',
                 why: 'To build an automated document-analysis workflow that transforms unstructured documents into structured insights while keeping discrepancies and final assessments explainable.',
-                architecture: 'The system follows a sequential multi-agent pipeline: OCR Agent → Summarization Agent → Comparison Agent → Discrepancy Detection Agent → Alignment & Explanation Agent. Documents are processed through OCR or PDF parsing, summarized independently, compared for common information and analyzed for discrepancies before generating a final alignment score and explanation.',
+                architecture: 'I used pdfplumber for PDF text and Tesseract for images. The program compares short summaries in pairs, checks for missing text and large differences in length, then explains its rule-based alignment score.',
                 tech: 'Python, pytesseract, pdfplumber, Pillow and Regex-based NLP processing.',
                 challenges: 'Handling both scanned and text-based documents, managing unreadable or empty inputs, comparing information across multiple documents and producing an explainable alignment assessment.',
-                results: 'The pipeline produces summaries, a list of discrepancies and an explanation of the alignment score.',
+                results: 'Top 40 of 700 as a solo entry. The sample run flags two comparisons with unreadable content.',
                 learnings: 'Learned how to structure multi-stage agentic AI workflows, pass information between specialized processing stages and design systems that remain interpretable rather than relying entirely on black-box outputs.',
                 images: galleries['autonomous-hackathon']
             }
         ];
 
         const DOMAIN_LABELS = { ai: 'AI & ML', cyber: 'Cybersecurity', software: 'Software', automation: 'IoT & Automation' };
+
+        const certificatesByRole = {
+    "apexplanet-software": [
+        {
+            "file": "assets/experience/apexplanet-software/evidences/Certificate_of_Internship.pdf",
+            "label": "Internship certificate"
+        }
+    ],
+    "bharat-space-education-research-centre": [
+        {
+            "file": "assets/experience/bharat-space-education-research-centre/evidences/Certificate.png",
+            "label": "Internship participation certificate"
+        }
+    ],
+    "codec-technologies-india": [
+        {
+            "file": "assets/experience/codec-technologies-india/evidences/Course Suyash Shukla.pdf",
+            "label": "AI course certificate"
+        },
+        {
+            "file": "assets/experience/codec-technologies-india/evidences/Internship Certificate.pdf",
+            "label": "Internship certificate"
+        }
+    ],
+    "elevate-labs": [
+        {
+            "file": "assets/experience/elevate-labs/evidences/completion_certificate.pdf",
+            "label": "Internship certificate"
+        }
+    ],
+    "future-interns": [
+        {
+            "file": "assets/experience/future-interns/evidences/SUYASH SHUKLA Internship Certificate.pdf",
+            "label": "Internship certificate"
+        }
+    ],
+    "inamigos-foundation": [
+        {
+            "file": "assets/experience/inamigos-foundation/evidences/Certificate_Completion.pdf",
+            "label": "Internship certificate"
+        }
+    ],
+    "india-space-week": [
+        {
+            "file": "assets/experience/india-space-week/evidences/Internship_Certficate.pdf",
+            "label": "Internship certificate"
+        }
+    ],
+    "lohia-corp-limited": [
+        {
+            "file": "assets/experience/lohia-corp-limited/evidences/certificate.pdf",
+            "label": "Training certificate"
+        }
+    ],
+    "redynox": [
+        {
+            "file": "assets/experience/redynox/evidences/RedynoxCertified.pdf",
+            "label": "Internship certificate"
+        }
+    ],
+    "yhills": [
+        {
+            "file": "assets/experience/yhills/evidences/Course_Cpmpletion.pdf",
+            "label": "IoT course certificate"
+        },
+        {
+            "file": "assets/experience/yhills/evidences/Internship_Completion.pdf",
+            "label": "Internship certificate"
+        },
+        {
+            "file": "assets/experience/yhills/evidences/Project_Completion.pdf",
+            "label": "IoT project certificate"
+        }
+    ]
+};
 
         const EXPERIENCE = [
             {
@@ -610,7 +685,7 @@ const galleries = {
             },
             {
                 company: 'Lohia Corp Limited',
-                role: 'Industrial automation internship',
+                role: 'Intern',
                 date: 'May 2025 – Jun 2025',
                 loc: 'Bangalore Urban',
                 slug: 'lohia-corp-limited',
@@ -690,7 +765,7 @@ const galleries = {
         const CERTS = [
             {
                 issuer: 'Google',
-                title: 'Google Data Analytics',
+                title: 'Google Analytics Certification',
                 images: ['media/assets/certifications/google-data-analytics/01.webp'],
                 verification: 'https://skillshop.credential.net/c010cb74-9aaa-4399-b0f1-ddb6bd44b176',
                 learning: 'Built a stronger foundation in data preparation, analysis, visualization and evidence-based problem solving.'

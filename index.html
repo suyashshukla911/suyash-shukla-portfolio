@@ -20,11 +20,12 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Suyash Shukla","url":"https://suyashshukla911-ops.github.io/suyash-shukla-portfolio/","sameAs":["https://github.com/suyashshukla911-ops","https://www.linkedin.com/in/suyash-shukla-765245333/"]}</script>
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%23070A0F%22/><circle cx=%2250%22 cy=%2250%22 r=%2214%22 fill=%22%235DE7FF%22/><circle cx=%2222%22 cy=%2230%22 r=%226%22 fill=%22%239B8CFF%22/><circle cx=%2278%22 cy=%2270%22 r=%226%22 fill=%22%235DE7FF%22/><line x1=%2250%22 y1=%2250%22 x2=%2222%22 y2=%2230%22 stroke=%22%235DE7FF%22 stroke-width=%223%22/><line x1=%2250%22 y1=%2250%22 x2=%2278%22 y2=%2270%22 stroke=%22%235DE7FF%22 stroke-width=%223%22/></svg>">
+    <link rel="preload" as="image" href="media/images/profile.webp" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=optional"
+        rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="portfolio.css">
 </head>
 
@@ -282,7 +283,7 @@
                         aria-label="Open JET Club Electronics Community">
                         <div class="flow-dot">01</div>
                         <div>
-                            <h4>Electronics &amp; Computer Science</h4><span>Foundational discipline · Open
+                            <h3>Electronics &amp; Computer Science</h3><span>Foundational discipline · Open
                                 association</span>
                         </div>
                     </button>
@@ -290,35 +291,35 @@
                         aria-label="Open Electrical Design and Commissioning Internship">
                         <div class="flow-dot">02</div>
                         <div>
-                            <h4>Industrial Automation</h4><span>PLCs, drives, sensors · Open experience</span>
+                            <h3>Industrial Automation</h3><span>PLCs, drives, sensors · Open experience</span>
                         </div>
                     </button>
                     <button class="flow-node" type="button" data-flow-target="iot"
                         aria-label="Open SJU Open Day Smart Frame showcase">
                         <div class="flow-dot">03</div>
                         <div>
-                            <h4>IoT / Embedded</h4><span>Microcontrollers &amp; connected devices · Open showcase</span>
+                            <h3>IoT / Embedded</h3><span>Microcontrollers &amp; connected devices · Open showcase</span>
                         </div>
                     </button>
                     <button class="flow-node" type="button" data-flow-target="software"
                         aria-label="Open the AeroStrike pinball game">
                         <div class="flow-dot">04</div>
                         <div>
-                            <h4>Software / Data</h4><span>Applications &amp; data pipelines · Open pinball</span>
+                            <h3>Software / Data</h3><span>Applications &amp; data pipelines · Open pinball</span>
                         </div>
                     </button>
                     <button class="flow-node" type="button" data-flow-target="ai"
                         aria-label="Open the ChessMind AI section">
                         <div class="flow-dot">05</div>
                         <div>
-                            <h4>AI / ML</h4><span>Models trained on real problems · Open ChessMind</span>
+                            <h3>AI / ML</h3><span>Models trained on real problems · Open ChessMind</span>
                         </div>
                     </button>
                     <button class="flow-node" type="button" data-flow-target="cyber"
                         aria-label="Open cybersecurity work and launch the live Phantom-Droid demo">
                         <div class="flow-dot">06</div>
                         <div>
-                            <h4>Cybersecurity</h4><span>Current specialization · Live paired demo · Best on PC</span>
+                            <h3>Cybersecurity</h3><span>Current specialization · Live paired demo · Best on PC</span>
                         </div>
                     </button>
                 </div>
@@ -338,27 +339,27 @@
             <div class="domain-grid reveal" id="domainGrid">
                 <button class="domain-card" data-domain="ai">
                     <div class="d-icon">◈</div>
-                    <h4>AI &amp; Machine Learning</h4>
+                    <h3>AI &amp; Machine Learning</h3>
                     <p>Classification, forecasting, NLP and applied ML on real datasets.</p>
                     <div class="d-count" data-count="ai"></div>
                 </button>
                 <button class="domain-card" data-domain="cyber"
                     aria-label="Open cybersecurity projects and launch the live Phantom-Droid demo">
                     <div class="d-icon">◈</div>
-                    <h4>Cybersecurity</h4>
+                    <h3>Cybersecurity</h3>
                     <p>Network security, vulnerability analysis and secure system design.</p>
                     <div class="cyber-demo-note">Live paired demo · Opens viewer + sender · Best on PC</div>
                     <div class="d-count" data-count="cyber"></div>
                 </button>
                 <button class="domain-card" data-domain="software">
                     <div class="d-icon">◈</div>
-                    <h4>Software</h4>
+                    <h3>Software</h3>
                     <p>Full-stack applications, dashboards and platform engineering.</p>
                     <div class="d-count" data-count="software"></div>
                 </button>
                 <button class="domain-card" data-domain="automation">
                     <div class="d-icon">◈</div>
-                    <h4>IoT &amp; Automation</h4>
+                    <h3>IoT &amp; Automation</h3>
                     <p>Embedded devices and industrial control systems.</p>
                     <div class="d-count" data-count="automation"></div>
                 </button>
@@ -378,7 +379,12 @@
                 <p class="sub">From industrial automation to AI and cybersecurity — explore my hands-on experience in
                     reverse chronological order.</p>
             </div>
+            <details class="archive" id="experienceArchive">
+                <summary>11 roles</summary>
+                <div class="archive-content">
             <div class="timeline reveal" id="timelineList"></div>
+            </div>
+            </details>
         </div>
     </section>
 
@@ -391,6 +397,9 @@
                 <p class="sub">A visual archive of the communities, leadership, events, hackathons and campus
                     experiences that shaped my journey beyond the formal work timeline.</p>
             </div>
+            <details class="archive" id="associationsArchive">
+                <summary>Campus activities and leadership</summary>
+                <div class="archive-content">
 
             <div class="association-filter-row reveal" id="associationFilters" aria-label="Association categories">
             </div>
@@ -403,6 +412,8 @@
                 </button>
             </div>
             <p class="association-more-note" id="associationMoreNote">More entries are available after Read More.</p>
+            </div>
+            </details>
         </div>
     </section>
 
@@ -469,7 +480,7 @@
             <div class="lab-panel reveal">
                 <div class="lab-head">
                     <div>
-                        <h4>Algorithm visualizer — sorting</h4>
+                        <h3>Algorithm visualizer — sorting</h3>
                         <p>A bar-based view of comparison sorting, connected to the ML/data-structures work in my
                             coursework.</p>
                     </div>
@@ -486,7 +497,7 @@
             <div class="lab-panel reveal">
                 <div class="lab-head">
                     <div>
-                        <h4>Cybersecurity visualizer — simulated traffic log</h4>
+                        <h3>Cybersecurity visualizer — simulated traffic log</h3>
                         <p>A safe, simulated request log illustrating the kind of anomaly patterns flagged during my
                             network-security work with Wireshark and OWASP ZAP.</p>
                     </div>
@@ -511,6 +522,9 @@
                 <p class="sub">A curated record of certifications, completed learning and achievements — with evidence,
                     key takeaways and verification links where available.</p>
             </div>
+            <details class="archive" id="credentialsArchive">
+                <summary>Certifications, awards and profiles</summary>
+                <div class="archive-content">
 
             <div class="credentials-block reveal">
                 <div class="credentials-label">
@@ -552,6 +566,8 @@
                     </div>
                 </div>
             </div>
+            </div>
+            </details>
         </div>
     </section>
 

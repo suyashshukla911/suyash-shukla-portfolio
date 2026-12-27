@@ -2315,7 +2315,7 @@ MOBILE
             background: var(--surface-800);
         }
 
-        .flow-node h4 {
+        .flow-node h3 {
             font-size: 1.05rem;
             font-weight: 600;
         }
@@ -2370,7 +2370,7 @@ MOBILE
             color: var(--violet);
         }
 
-        .domain-card h4 {
+        .domain-card h3 {
             font-size: 1.15rem;
         }
 
@@ -3233,7 +3233,7 @@ MOBILE
                 align-items: center;
             }
 
-            .tl-head h4 {
+            .tl-head h3 {
                 font-size: 1.05rem;
             }
 
@@ -3670,7 +3670,7 @@ MOBILE
             padding: 8px 0;
         }
 
-        .tl-head h4 {
+        .tl-head h3 {
             font-size: 1.15rem;
         }
 
@@ -3752,7 +3752,7 @@ MOBILE
             padding: var(--sp-xl);
         }
 
-        .skill-cluster h4 {
+        .skill-cluster h3 {
             font-size: 1.05rem;
             display: flex;
             align-items: center;
@@ -3760,14 +3760,14 @@ MOBILE
             margin-bottom: var(--sp-md);
         }
 
-        .skill-cluster h4 .sw {
+        .skill-cluster h3 .sw {
             width: 8px;
             height: 8px;
             border-radius: 50%;
             background: var(--cyan);
         }
 
-        .skill-cluster.ai h4 .sw {
+        .skill-cluster.ai h3 .sw {
             background: var(--violet);
         }
 
@@ -3822,7 +3822,7 @@ MOBILE
             gap: 12px;
         }
 
-        .lab-head h4 {
+        .lab-head h3 {
             font-size: 1.1rem;
         }
 
@@ -5739,3 +5739,45 @@ body .theme-btn,body #menuOpenBtn,body .project-gallery-btn,body .modal-project-
 }
 .demo-message {position:absolute;inset:0;display:grid;place-content:center;gap:16px;text-align:center;background:var(--bg-950);color:var(--text-primary);padding:24px}
 .aerostrike-frame-wrap,.chessmind-frame-wrap {position:relative}
+
+.archive {
+    border-block:1px solid var(--border);
+    margin-top:22px;
+}
+.archive summary {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    min-height:68px;
+    cursor:pointer;
+    color:var(--text-primary);
+    font:600 1.1rem var(--font-display);
+    list-style:none;
+}
+.archive summary::-webkit-details-marker {display:none}
+.archive summary::after {
+    content:"+";
+    font:500 1.8rem var(--font-mono);
+    color:var(--cyan);
+}
+.archive[open] summary::after {content:"−"}
+.archive-content {padding:18px 0 36px}
+.archive-content .reveal {opacity:1;transform:none}
+.archive .tl-body-inner a {margin:8px 8px 0 0;min-height:44px}
+@media(max-width:700px){
+    .section:has(.archive) .section-head {margin-bottom:14px}
+    .archive summary {font-size:1rem}
+}
+
+html body .domain-card .d-count, html body .project-card .pc-status {color:var(--text-primary);opacity:1}
+html:not([data-theme="light"]) body .domain-card .d-count,
+html:not([data-theme="light"]) body .project-card .pc-status {color:#daf7ff}
+.demo-message.demo-delay {inset:auto 0 0;pointer-events:none;padding:12px}
+
+/* Skip below-fold layout until a card approaches the viewport. */
+@media(max-width:700px) {
+    .project-card {content-visibility:auto;contain-intrinsic-block-size:auto 700px}
+    .skill-cluster {content-visibility:auto;contain-intrinsic-block-size:auto 420px}
+    .domain-card {content-visibility:auto;contain-intrinsic-block-size:auto 230px}
+}
