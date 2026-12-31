@@ -136,7 +136,7 @@
                 <div class="hero-kicker">Seeking cybersecurity &amp; AI internships</div>
                 <h1>Suyash<br>Shukla</h1>
                 <p class="pitch">I analyze network traffic and build AI tools that flag discrepancies across documents.</p>
-                <div class="quick-links"><a href="https://github.com/suyashshukla911">GitHub ↗</a><a href="https://www.linkedin.com/in/suyash-shukla-765245333/">LinkedIn ↗</a></div>
+                <div class="quick-links"><a href="https://github.com/suyashshukla911" rel="me noopener">GitHub (@suyashshukla911) ↗</a><a href="https://www.linkedin.com/in/suyash-shukla-765245333/" rel="me noopener">LinkedIn ↗</a></div>
                 <div class="system-stack">
                     <div class="system-label-row">
                         <div class="system-label">WHAT I BUILD</div>
@@ -188,11 +188,22 @@
                             </span>
                         </button>
                     </div>
-                    <aside id="pairHelp" hidden role="status">
-                        <strong>Screen sharing opens in two tabs.</strong>
-                        If pairing stalls, complete any browser checks in both tabs. If that fails, close both tabs, allow pop-ups and try Security again.
-                        If the service is unavailable, <a href="#labs">try the local traffic simulation</a>.
-                        <button type="button" id="hidePairHelp">Dismiss</button>
+                    <aside id="pairHelp" hidden role="region" aria-label="Phantom-Droid live cybersecurity demo launcher">
+                        <strong>Phantom-Droid — Live Cybersecurity Demo</strong>
+                        <p class="pair-note">This demo opens two tabs on <code>phantom-droid-screen-share.onrender.com</code> (Receiver + Sender). If you grant permission, the receiving tab can see the content you select. Choose a non-sensitive tab and click Stop sharing to end the session.</p>
+                        <div class="pair-actions">
+                            <button type="button" class="btn btn-primary btn-sm" id="pairLaunchBoth">Launch demo (2 tabs)</button>
+                            <a class="btn btn-ghost btn-sm" id="pairOpenHost" href="https://phantom-droid-screen-share.onrender.com/" target="_blank" rel="noopener">1. Open Receiver Tab ↗</a>
+                            <a class="btn btn-ghost btn-sm" id="pairOpenSender" href="https://phantom-droid-screen-share.onrender.com/" target="_blank" rel="noopener">2. Open Sender Tab ↗</a>
+                        </div>
+                        <p id="pairStatus" class="pair-status" role="status" aria-live="polite">Click <strong>Launch demo (2 tabs)</strong>, or open tabs 1 and 2 individually if your browser blocks pop-ups.</p>
+                        <div class="pair-footer">
+                            <span>If the service is unavailable, <a href="#labs">try the local traffic simulation</a>.</span>
+                            <span class="pair-footer-btns">
+                                <button type="button" id="pairNewSession">New session</button>
+                                <button type="button" id="hidePairHelp">Dismiss</button>
+                            </span>
+                        </div>
                     </aside>
                     <div class="hero-cta">
                         <a href="#work" class="btn btn-primary">Explore my work</a>
@@ -630,15 +641,15 @@
             <div class="reveal">
                 <div class="contact-list">
                     <a href="https://www.linkedin.com/in/suyash-shukla-765245333/" target="_blank"
-                        rel="noopener"><span>LinkedIn</span><span>↗</span></a>
+                        rel="me noopener"><span>LinkedIn</span><span>↗</span></a>
                     <a href="https://github.com/suyashshukla911" target="_blank"
-                        rel="noopener"><span>GitHub</span><span>↗</span></a>
+                        rel="me noopener"><span>GitHub (@suyashshukla911)</span><span>↗</span></a>
                     <a href="https://www.skills.google/public_profiles/82d1b859-2f57-4f64-910c-9aabb9e2c104"
-                        target="_blank" rel="noopener"><span>Google Skills</span><span>↗</span></a>
+                        target="_blank" rel="me noopener"><span>Google Skills</span><span>↗</span></a>
                     <a href="https://learn.microsoft.com/en-us/users/suyash911/achievements?WT.mc_id=ilt_partner_webpage_wwl&ocid=3103897&redeem=ZZXK5J&source=docs"
-                        target="_blank" rel="noopener"><span>Microsoft Learn</span><span>↗</span></a>
+                        target="_blank" rel="me noopener"><span>Microsoft Learn</span><span>↗</span></a>
                     <a href="https://www.credly.com/users/suyash-shukla.bd916d29" target="_blank"
-                        rel="noopener"><span>Credly</span><span>↗</span></a>
+                        rel="me noopener"><span>Credly</span><span>↗</span></a>
                 </div>
             </div>
         </div>
@@ -647,7 +658,7 @@
     </main>
     <footer>
         <div class="wrap foot-row">
-            <span>© 2026 Suyash Shukla. Built with intent, not templates.</span>
+            <span>© 2026 Suyash Shukla (suyashshukla911). Built with intent, not templates.</span>
             <span><a href="#top">Back to top ↑</a></span>
         </div>
     </footer>
