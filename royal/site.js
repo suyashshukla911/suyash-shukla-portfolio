@@ -245,10 +245,24 @@ for (const button of all('.framePower')) {
 }
 if ($('memoryData')) {
   const { albums, snapshots } = JSON.parse($('memoryData').textContent)
+  for (let i = snapshots.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[snapshots[i], snapshots[j]] = [snapshots[j], snapshots[i]]
+  }
   const image = $('memoryPhoto')
   const board = image.closest('.board')
   let visible = false
   let index = 0, timer, request = 0
+  function showNow(slide) {
+    const event = albums[slide.album]
+    image.src = slide.src
+    image.alt = slide.alt
+    $('memoryCount').textContent = 'SD  ' + String(index+1).padStart(2,'0') + ' / ' + snapshots.length
+    $('memoryName').textContent = event.name
+    $('memoryLink').href = event.url
+    $('memoryLink').textContent = event.action + ' ↗'
+  }
+  showNow(snapshots[0])
   function schedule() {
     clearTimeout(timer)
     if (document.hidden || !visible || board.classList.contains('poweredOff')) return

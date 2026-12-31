@@ -663,7 +663,7 @@ ${id === '404' ? '<base href="' + base + '"><meta name="robots" content="noindex
 <script>try{document.documentElement.dataset.theme=localStorage.theme||'dark'}catch{}</script>
 <link rel="preload" href="royal/fonts/dm-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="royal/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="royal/site.css?v=33"><script defer src="royal/site.js?v=33"></script></head>
+<link rel="stylesheet" href="royal/site.css?v=34"><script defer src="royal/site.js?v=34"></script></head>
 <body class="${id}"><a class="skip" href="#main">Skip to content</a><div id="progress"></div>
 <header><a href="index.html" class="brand"><img src="royal/crest.svg?v=2" width="44" height="44" alt="Suyash Shukla home"> <span>Suyash Shukla</span></a><nav aria-label="Main sections">${['index','work','aerospace','labs','experience','entrepreneurship','honors','certificates','workshops','journal','studio'].map((u) => `<a href="${u}.html" ${id === u ? 'aria-current="page"' : ''}>${nav[u]}</a>`).join('')}</nav><div class="row"><button id="theme" aria-label="Switch color scheme">☼</button><button id="find" aria-label="Search and menu">Menu ☰</button><a class="gold" href="contact.html">Contact ↗</a></div></header>
 <main id="main">${backLink(id)}${content}</main>
