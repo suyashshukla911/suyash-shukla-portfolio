@@ -1,0 +1,21 @@
+{
+  "name": "Suyash Shukla",
+  "short_name": "Suyash",
+  "description": "Portfolio of Suyash Shukla (suyashshukla911) — Electronics, Cybersecurity, AI & Aerospace.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090B10",
+  "theme_color": "#B69254",
+  "icons": [
+    {
+      "src": "royal/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "royal/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
