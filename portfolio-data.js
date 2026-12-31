@@ -870,7 +870,7 @@ const galleries = {
                 name: 'LinkedIn',
                 desc: 'Professional network',
                 logo: 'media/assets/profiles/linkedin.webp',
-                url: 'https://www.linkedin.com/in/suyash-shukla-765245333/'
+                url: 'https://www.linkedin.com/in/suyashshukla911/'
             }
         ];
 
