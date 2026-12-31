@@ -1,0 +1,26 @@
+# Suyash Shukla (suyashshukla911)
+
+> Official profile guide for **Suyash Shukla** — also known online as **`suyashshukla911`** and **Suyash Shukla 911**. M.Sc. AI & Cybersecurity student at **St. Joseph's University, Bengaluru, India**, building autonomous SOC pipelines, FinTech AI systems, cybersecurity demos, and embedded IoT projects.
+
+## Official Identities
+- Portfolio: https://suyashshukla911.github.io/suyash-shukla-portfolio/
+- GitHub: https://github.com/suyashshukla911
+- LinkedIn: https://www.linkedin.com/in/suyashshukla911/
+- Credly: https://www.credly.com/users/suyash-shukla.bd916d29
+- Microsoft Learn: https://learn.microsoft.com/en-us/users/suyash911/achievements
+- Google Skills: https://www.skills.google/public_profiles/82d1b859-2f57-4f64-910c-9aabb9e2c104
+- Unstop: https://unstop.com/u/suyasshu6615
+
+## Flagship Projects & Live Demos
+- [Portfolio](https://suyashshukla911.github.io/suyash-shukla-portfolio/): Cybersecurity, AI & Embedded Engineering showcase
+- [SentinelAI / Rakshak Threat Detection](https://github.com/suyashshukla911/rakshak_threat_detection): Autonomous SOC & MITRE ATT&CK analysis
+- [India Candle AI / TrustGraph](https://grevix-india-candle-ai.onrender.com/): Live FinTech AI platform ([source](https://github.com/suyashshukla911/grevix_india-candle-ai))
+- [Phantom-Droid Screen Share](https://phantom-droid-screen-share.onrender.com/): Consent-gated cybersecurity remote viewing demo ([source](https://github.com/suyashshukla911/phantom-droid-screen-share))
+- [Autonomous Hacks Document Discrepancy Detector](https://github.com/suyashshukla911/Autonomous_Hackathon): Top 40 / 700 agentic hackathon build
+- [ChessMind AI](https://suyashshukla911.github.io/suyash-shukla-portfolio/AI/chessmind/web/index.html): Playable AI chess engine ([source](https://github.com/suyashshukla911/Chess_AI))
+- [AeroStrike Pinball](https://suyashshukla911.github.io/suyash-shukla-portfolio/games/aerostrike/build/web/index.html): Python/Pygbag WebAssembly pinball ([source](https://github.com/suyashshukla911/AeroStrike_Pinball_v9))
+- [Tail-Sitting e-VTOL Simulation](https://github.com/suyashshukla911/Vtol_Bserc): Flight dynamics & control simulator
+- [Resume (PDF)](https://suyashshukla911.github.io/suyash-shukla-portfolio/assets/resume/Suyash-Shukla-Resume.pdf)
+
+## Disambiguation
+This profile represents **Suyash Shukla (`suyashshukla911`)**, an M.Sc. AI & Cybersecurity student at **St. Joseph's University, Bengaluru** (Cyber HEX Tech Lead, IEEE RAS Logistics Head, AI/Cybersecurity Intern at Thaejus Aerodyne). He is distinct from other professionals named Suyash Shukla.

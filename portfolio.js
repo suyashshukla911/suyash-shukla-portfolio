@@ -2190,21 +2190,10 @@
            This does not change QR generation, signaling, WebRTC or consent
            logic inside Phantom-Droid.
         */
+        const PHANTOM_DEMO_ORIGIN = 'https://phantom-droid-screen-share.onrender.com';
+        const PHANTOM_QUICK_URL = `${PHANTOM_DEMO_ORIGIN}/cyber/quick.html`;
+        let cyberDemoToken = '';
         let cyberDemoPair = { host: null, sender: null };
-        let cyberDemoLaunchPending = false;
-
-        function isLiveCyberTab(tab) {
-            try {
-                return Boolean(tab && !tab.closed);
-            } catch {
-                return false;
-            }
-        }
-
-        function focusCyberTab(tab) {
-            if (!isLiveCyberTab(tab)) return;
-            try { tab.focus(); } catch { /* ignore cross-origin focus restrictions */ }
-        }
 
         function makeCyberLaunchToken() {
             if (window.crypto && typeof window.crypto.randomUUID === 'function') {
@@ -2219,88 +2208,92 @@
                 .slice(0, 48);
         }
 
-        function openCybersecurityDemo() {
-            if (!confirm("This screen-sharing demo opens two tabs on a third-party service. If you grant permission, the receiving tab can see the content you select. Choose a non-sensitive tab and use Stop sharing to end the session. Continue?")) return;
-            const help = document.getElementById('pairHelp');
-            help.hidden = false;
-            help.scrollIntoView({block:'nearest',behavior:'instant'});
-            const demoOrigin = 'https://phantom-droid-screen-share.onrender.com';
-            const launcherUrl = `${demoOrigin}/`;
-            const quickUrl = `${demoOrigin}/cyber/quick.html`;
-
-            /*
-               Do not create a new pair when the current pair is already open.
-               This is the important fix for the "receiver opens again" problem.
-            */
-            if (isLiveCyberTab(cyberDemoPair.host) || isLiveCyberTab(cyberDemoPair.sender)) {
-                focusCyberTab(cyberDemoPair.host);
-                focusCyberTab(cyberDemoPair.sender);
-                return;
-            }
-
-            if (cyberDemoLaunchPending) return;
-            cyberDemoLaunchPending = true;
-
-            const launchToken = makeCyberLaunchToken();
-            const hostUrl = `${quickUrl}#role=host&launch=${encodeURIComponent(launchToken)}`;
-            const senderUrl = `${quickUrl}#role=guest&launch=${encodeURIComponent(launchToken)}`;
-
-            /*
-               First open the real CyberQR home page twice. This restores the
-               familiar "Create viewer session / Join existing session" screen
-               for both tabs instead of jumping straight to host.html.
-            */
-            let hostTab = null;
-            let senderTab = null;
-            try {
-                hostTab = window.open(launcherUrl, '_blank');
-                senderTab = window.open(launcherUrl, '_blank');
-            } catch {
-                hostTab = null;
-                senderTab = null;
-            }
-
-            if (!hostTab || !senderTab) {
-                try { if (hostTab && !hostTab.closed) hostTab.close(); } catch {}
-                try { if (senderTab && !senderTab.closed) senderTab.close(); } catch {}
-                cyberDemoLaunchPending = false;
-                window.setTimeout(() => {
-                    window.alert(
-                        'Phantom-Droid needs two tabs for the live cybersecurity demo. ' +
-                        'Please allow pop-ups for this portfolio site and click Cybersecurity again.'
-                    );
-                }, 60);
-                return;
-            }
-
-            cyberDemoPair = { host: hostTab, sender: senderTab };
-            focusCyberTab(hostTab);
-
-            /*
-               Keep the launcher visible briefly. Then the same two tabs enter
-               the existing secure quick-pair flow using one shared launch token.
-            */
-            window.setTimeout(() => {
-                cyberDemoLaunchPending = false;
-
-                try {
-                    if (isLiveCyberTab(hostTab)) hostTab.location.href = hostUrl;
-                } catch {
-                    // A popup/COOP boundary may block script navigation; the tab
-                    // remains usable and the visitor can continue from the launcher.
-                }
-
-                try {
-                    if (isLiveCyberTab(senderTab)) senderTab.location.href = senderUrl;
-                } catch {
-                    // Same graceful fallback as above.
-                }
-            }, 1400);
+        function setCyberPairStatus(html) {
+            const statusEl = document.getElementById('pairStatus');
+            if (statusEl) statusEl.innerHTML = html;
         }
 
-        document.getElementById('hidePairHelp').addEventListener('click', () => {
+        function prepareCyberDemoSession(forceNew = false) {
+            if (forceNew || !cyberDemoToken) {
+                cyberDemoToken = makeCyberLaunchToken();
+            }
+            const hostUrl = `${PHANTOM_QUICK_URL}#role=host&launch=${encodeURIComponent(cyberDemoToken)}`;
+            const senderUrl = `${PHANTOM_QUICK_URL}#role=guest&launch=${encodeURIComponent(cyberDemoToken)}`;
+            const hostLink = document.getElementById('pairOpenHost');
+            const senderLink = document.getElementById('pairOpenSender');
+            if (hostLink) hostLink.href = hostUrl;
+            if (senderLink) senderLink.href = senderUrl;
+            return { hostUrl, senderUrl };
+        }
+
+        function launchCyberDemoTabs() {
+            // Prepare direct quick-pair URLs so cross-origin COOP: same-origin
+            // never blocks a delayed script redirect from the launcher page.
+            const { hostUrl, senderUrl } = prepareCyberDemoSession(true);
+            let hostTab = null;
+            let senderTab = null;
+            try { hostTab = window.open(hostUrl, '_blank'); } catch { hostTab = null; }
+            try { senderTab = window.open(senderUrl, '_blank'); } catch { senderTab = null; }
+
+            cyberDemoPair = { host: hostTab, sender: senderTab };
+
+            if (hostTab && senderTab) {
+                try { hostTab.focus(); } catch { /* ignore cross-origin restrictions */ }
+                setCyberPairStatus(
+                    'Both tabs opened with the same session! If the Render app is waking up from sleep, give it ~30 seconds, then follow the permission prompt in the Sender tab.'
+                );
+                return;
+            }
+
+            // Never close a tab that DID open — give direct <a> fallback links
+            // sharing the exact same launch token (immune to pop-up blockers).
+            if (hostTab && !senderTab) {
+                setCyberPairStatus(
+                    'Receiver tab opened! Your browser blocked the second pop-up — click <strong>2. Open Sender Tab ↗</strong> above within 30 seconds to pair (or allow pop-ups for this site).'
+                );
+                document.getElementById('pairOpenSender')?.focus();
+                return;
+            }
+
+            if (!hostTab && senderTab) {
+                setCyberPairStatus(
+                    'Sender tab opened! Your browser blocked the other pop-up — click <strong>1. Open Receiver Tab ↗</strong> above within 30 seconds to pair.'
+                );
+                document.getElementById('pairOpenHost')?.focus();
+                return;
+            }
+
+            setCyberPairStatus(
+                'Your browser blocked both pop-ups. Click <strong>1. Open Receiver Tab ↗</strong> and then <strong>2. Open Sender Tab ↗</strong> above — both share the same session and pair automatically.'
+            );
+            document.getElementById('pairOpenHost')?.focus();
+        }
+
+        function openCybersecurityDemo() {
+            const help = document.getElementById('pairHelp');
+            if (!help) return;
+            prepareCyberDemoSession(false);
+            help.hidden = false;
+            help.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            document.getElementById('pairLaunchBoth')?.focus({ preventScroll: true });
+        }
+
+        document.getElementById('pairLaunchBoth')?.addEventListener('click', launchCyberDemoTabs);
+        document.getElementById('pairOpenHost')?.addEventListener('click', () => {
+            prepareCyberDemoSession(false);
+            setCyberPairStatus('Receiver tab opened! Now click <strong>2. Open Sender Tab ↗</strong> within 30 seconds to pair them automatically.');
+        });
+        document.getElementById('pairOpenSender')?.addEventListener('click', () => {
+            prepareCyberDemoSession(false);
+            setCyberPairStatus('Sender tab opened! Both tabs share the same session token and will pair automatically once the Receiver finishes loading.');
+        });
+        document.getElementById('pairNewSession')?.addEventListener('click', () => {
+            prepareCyberDemoSession(true);
+            setCyberPairStatus('New session ready. Click <strong>Launch demo (2 tabs)</strong>, or open tabs 1 and 2 individually.');
+        });
+        document.getElementById('hidePairHelp')?.addEventListener('click', () => {
             document.getElementById('pairHelp').hidden = true;
-            securityDemoNode.focus();
+            securityDemoNode?.focus();
         });
         const securityDemoNode = document.querySelector('.system-node-security');
         securityDemoNode?.addEventListener('click', () => {
