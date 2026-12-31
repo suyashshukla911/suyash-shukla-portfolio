@@ -13,7 +13,6 @@ const {
 const A = require('./campus.json'),
   M = require('./royal/catalog.json'),
   base = 'https://suyashshukla911.github.io/suyash-shukla-portfolio/',
-  mail = 'suyash.shukla911@gmail.com',
   portrait = 'media/images/profile.webp'
 const nav = {
   index: 'Home',
@@ -100,7 +99,7 @@ const reveal = spread(
   false,
   'Motion design · CyberHEX',
 )
-const form = `<form id="connect" method="post" action="mailto:suyash.shukla911@gmail.com"><label>Name<input required name="name" autocomplete="name" maxlength="100"></label><label>Email<input required name="email" autocomplete="email" type="email" maxlength="200"></label><label>Topic<select name="topic">${['Collaboration', 'Internship', 'Project question', 'Special Mewa Laddoo', 'Other'].map((t) => '<option>' + t + '</option>').join('')}</select></label><label>Message<textarea required name="message" rows="4" maxlength="3000"></textarea></label><input type="checkbox" name="botcheck" hidden tabindex="-1"><label><input required type="checkbox" name="consent"> I agree to share my details with Suyash for a reply.</label><button class="gold">Send message ↗</button><output aria-live="polite"></output><a href="mailto:${mail}">Email directly ↗</a></form>`
+const form = `<form id="connect" method="post" action="/contact"><label>Name<input required name="name" autocomplete="name" maxlength="100"></label><label>Email<input required name="email" autocomplete="email" type="email" maxlength="200"></label><label>Topic<select name="topic">${['Collaboration', 'Internship', 'Project question', 'Special Mewa Laddoo', 'Other'].map((t) => '<option>' + t + '</option>').join('')}</select></label><label>Message<textarea required name="message" rows="4" maxlength="3000"></textarea></label><input type="checkbox" name="botcheck" hidden tabindex="-1"><label><input required type="checkbox" name="consent"> I agree to share my details with Suyash for a reply.</label><button class="gold" type="submit" disabled>Submit</button><output aria-live="polite"></output></form>`
 const profileLinks =
   '<nav class="profileLinks" aria-label="Profile shortcuts"><a href="work.html">Work ↗</a><a href="honors.html">Honors ↗</a><a href="journal.html">Journal ↗</a><a href="studio.html">Studio ↗</a></nav>'
 const orb = `<div class="orb">${photo(portrait, 'Suyash Shukla', true)}</div>`
@@ -664,7 +663,7 @@ ${id === '404' ? '<base href="' + base + '"><meta name="robots" content="noindex
 <script>try{document.documentElement.dataset.theme=localStorage.theme||'dark'}catch{}</script>
 <link rel="preload" href="royal/fonts/dm-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="royal/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="royal/site.css?v=32"><script defer src="royal/site.js?v=32"></script></head>
+<link rel="stylesheet" href="royal/site.css?v=33"><script defer src="royal/site.js?v=33"></script></head>
 <body class="${id}"><a class="skip" href="#main">Skip to content</a><div id="progress"></div>
 <header><a href="index.html" class="brand"><img src="royal/crest.svg?v=2" width="44" height="44" alt="Suyash Shukla home"> <span>Suyash Shukla</span></a><nav aria-label="Main sections">${['index','work','aerospace','labs','experience','entrepreneurship','honors','certificates','workshops','journal','studio'].map((u) => `<a href="${u}.html" ${id === u ? 'aria-current="page"' : ''}>${nav[u]}</a>`).join('')}</nav><div class="row"><button id="theme" aria-label="Switch color scheme">☼</button><button id="find" aria-label="Search and menu">Menu ☰</button><a class="gold" href="contact.html">Contact ↗</a></div></header>
 <main id="main">${backLink(id)}${content}</main>

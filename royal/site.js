@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id),
   all = (s, root = document) => [...root.querySelectorAll(s)]
-const WEB3FORMS_ACCESS_KEY = ''
+
 const root = document.documentElement
 try {
   root.dataset.theme = localStorage.theme || 'dark'
@@ -164,49 +164,46 @@ if ($('quantity'))
 const form = $('connect'),
   out = form.querySelector('output'),
   send = form.querySelector('button'),
-  email = form.querySelector('a'),
+  consent = form.elements.consent,
   local = location.origin === 'http://127.0.0.1:4726'
+const contactEndpoint = local ? '/contact' : 'https://script.google.com/macros/s/AKfycbxlsnLZ8tdngCmBDDiva5m_Jx1AdRWD7kLFBgF907ar0Vcdv9F8wvwoftgxka1dXEu0wQ/exec'
+let submitting = false
+function updateSubmit() {
+  send.disabled = submitting || !consent.checked
+}
+consent.addEventListener('change',updateSubmit)
+window.addEventListener('pageshow',updateSubmit)
+form.addEventListener('reset',()=>queueMicrotask(updateSubmit))
+updateSubmit()
 if (new URLSearchParams(location.search).get('topic') === 'mewa') form.elements.topic.value = 'Special Mewa Laddoo'
-if (local) {
-  send.textContent = 'Save to local inbox'
-  out.textContent = 'Preview mode · Stored on this computer.'
-} else if (!WEB3FORMS_ACCESS_KEY) send.textContent = 'Open email draft ↗'
 form.addEventListener('submit', async (e) => {
   e.preventDefault()
+  if (submitting || !consent.checked || !form.reportValidity()) return
   const data = Object.fromEntries(new FormData(form))
-  if (data.botcheck || send.disabled) return
+  if (data.botcheck || data.consent !== 'on') return
   if (!data.name.trim() || !data.message.trim()) {
     out.textContent = 'Add your name and a message.'
     return
   }
-  email.href =
-    'mailto:suyash.shukla911@gmail.com?subject=' +
-    encodeURIComponent(data.topic) +
-    '&body=' +
-    encodeURIComponent(data.message + '\n\n' + data.name + ' · ' + data.email)
-  if (!local && !WEB3FORMS_ACCESS_KEY) {
-    out.textContent = 'Send the draft in your email app, or write to suyash.shukla911@gmail.com.'
-    location.href = email.href
-    return
-  }
-  if (!local) data.access_key = WEB3FORMS_ACCESS_KEY
-  send.disabled = true
+  submitting = true
+  updateSubmit()
   out.textContent = 'Sending…'
   try {
-    const res = await fetch(local ? '/contact' : 'https://api.web3forms.com/submit', {
+    if (!contactEndpoint) throw Error()
+    const response = await fetch(contactEndpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: { 'Content-Type': local ? 'application/json' : 'text/plain;charset=utf-8' },
       body: JSON.stringify(data),
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(25000),
     })
-    if (!res.ok || !(await res.json()).success) throw Error()
-    out.textContent = local ? 'Saved to the local inbox.' : 'Message sent!'
+    if (!response.ok || (await response.json()).success !== true) throw Error()
     form.reset()
-    email.href = 'mailto:suyash.shukla911@gmail.com'
+    out.textContent = local ? 'Saved to the local inbox.' : 'Thank you! Your message was sent.'
   } catch {
-    out.textContent = 'Delivery could not be confirmed. Your message is still here. Use the email link below.'
+    out.textContent = 'Delivery could not be confirmed. Your message is still here. Please try again.'
   } finally {
-    send.disabled = false
+    submitting = false
+    updateSubmit()
   }
 })
 const films = all('.filmPlayer video')

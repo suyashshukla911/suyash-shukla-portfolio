@@ -1032,3 +1032,8 @@ blockquote {
 #photo-gallery details .gallery {grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
 #photo-gallery details .photo:first-child {grid-column:auto;grid-row:auto}
 #photo-gallery details .photo img {aspect-ratio:3/2;object-fit:contain}
+
+#connect button:disabled {opacity:.5;cursor:not-allowed;transform:none}
+#connect label:has([name=consent]) {cursor:pointer;display:flex;align-items:center;gap:9px;min-height:44px}
+#connect [name=consent] {flex-shrink:0;accent-color:var(--gold)}
+#connect output:empty {display:none}
