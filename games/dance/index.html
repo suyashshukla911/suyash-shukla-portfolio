@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07110f">
+  <meta name="description" content="Nachde Ne Saare — real-time AI pose matching game.">
+  <title>Nachde Ne Saare — AI Pose Matching Game</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦎</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div id="memeOverlay" aria-live="polite">
+    <div id="memeBox">
+      <div id="memeMatchedLabel">Pose locked</div>
+      <div id="memePoseName"></div>
+      <img id="memeImg" src="" alt="Pose reaction">
+      <div id="memeBar"></div>
+    </div>
+  </div>
+
+  <main class="app">
+    <!-- Landing / player setup -->
+    <section class="screen active" id="screen-username">
+      <div class="sitebar">
+        <div class="logo"><div class="logo-mark">🦎</div><div>Nachde Ne Saare<small>AI POSE MATCHING / LOCAL EDITION</small></div></div>
+        <div class="site-actions"><div class="pill"><span class="dot"></span> browser CV</div><div class="pill">5-round format</div></div>
+      </div>
+
+      <div class="hero-grid">
+        <section class="hero">
+          <div class="hero-glow"></div>
+          <p class="eyebrow">Open Day Exhibition • 2026</p>
+          <h1>MOVE.<span>MATCH.</span>WIN.</h1>
+          <p class="hero-copy">Step in front of the camera, copy the target pose, and let the browser score you in real time. No account. No backend. Just you, the webcam, and the move.</p>
+          <div class="hero-tags"><span class="hero-tag">MediaPipe Pose</span><span class="hero-tag">Webcam tracking</span><span class="hero-tag">Angle matching</span><span class="hero-tag">Local leaderboard</span></div>
+          <div class="hero-foot"><div class="mini">Best on a desktop or laptop.<br><b>Camera permission + localhost/HTTPS required.</b></div><div class="mini" style="text-align:right">FAST FEEDBACK<br><b>80%+ TO CLEAR</b></div></div>
+        </section>
+
+        <section class="card setup-card">
+          <div>
+            <p class="eyebrow">01 / Setup</p>
+            <h2 class="section-title">Create your run.</h2>
+            <p class="muted" style="margin:8px 0 20px;line-height:1.5">Pick a dancer name and decide how much of your upper body the camera should frame.</p>
+
+            <label class="field-label" for="usernameInput">Dancer name</label>
+            <input type="text" id="usernameInput" placeholder="e.g. Suyash" maxlength="20" autocomplete="off">
+            <div class="err" id="usernameErr" style="display:none">Give yourself a name — even a one-word alias works.</div>
+
+            <span class="field-label" style="margin-top:20px">Tracking mode</span>
+            <div class="mode-grid">
+              <div class="mode-option"><input type="radio" name="trackingMode" id="modeHips" value="hips" checked><label for="modeHips"><strong>Head → Hips</strong><span>More context around shoulders &amp; torso</span></label></div>
+              <div class="mode-option"><input type="radio" name="trackingMode" id="modeChest" value="chest"><label for="modeChest"><strong>Head → Chest</strong><span>Tighter framing for smaller spaces</span></label></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="setup-foot"><div class="setup-feature"><b>80%</b><span>Clear threshold</span></div><div class="setup-feature"><b>450ms</b><span>Hold window</span></div></div>
+            <button class="btn" style="width:100%;margin-top:12px" id="btnEnterHome">Enter the floor →</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="screen" id="screen-home">
+      <div class="sitebar"><div class="logo"><div class="logo-mark">🦎</div><div>Nachde Ne Saare<small>PLAYER DASHBOARD</small></div></div><div class="site-actions"><div class="pill">Dancer: <b id="homeUsername" style="color:var(--ink)"></b></div><button class="btn secondary" id="btnSoundToggle">🔊 Sound On</button><button class="btn secondary" id="btnMotionToggle">✨ Motion On</button><button class="btn secondary" id="btnHowItWorks">How it works</button><button class="btn secondary" id="btnOpenLeaderboardTop">Rankings</button></div></div>
+      <div class="dashboard-header"><div><p class="eyebrow">Ready room</p><h2>Own the next five poses.</h2><p>Everything runs in your browser. Your scores stay on this device.</p></div><div class="pill">LOCAL / NO BACKEND</div></div>
+      <div class="stats-row"><div class="metric"><div class="value" id="dashboardBest">—</div><div class="label">Best total time</div></div><div class="metric"><div class="value" id="dashboardRuns">0</div><div class="label">Saved runs</div></div><div class="metric"><div class="value" id="dashboardAccuracy">—</div><div class="label">Best accuracy</div></div></div>
+      <div class="menu-layout">
+        <section class="card start-card"><p class="eyebrow">02 / Launch</p><h3>Lights on.<br>Camera on.<br><span style="color:var(--acid)">Dance on.</span></h3><p>Five random poses. A live match meter. Hold the target above 80% and clear the round as fast as you can.</p><div class="start-actions"><button class="btn" id="btnStartGame">Start Game →</button><button class="btn secondary" id="btnInstructions">Read instructions</button><button class="btn ghost" id="btnChangeName">Change dancer</button></div></section>
+        <aside class="side-actions"><div class="card side-card"><h4>Tracking status</h4><p>MediaPipe loads only when you start a run, then estimates your pose locally in the browser.</p><div class="pill" style="margin-top:14px"><span class="dot"></span> AI ready on launch</div></div><div class="card side-card"><h4 id="poseListTitle">Pose Library</h4><div class="pose-gallery" id="poseGallery"></div></div></aside>
+      </div>
+    </section>
+
+    <!-- Instructions -->
+    <section class="screen" id="screen-instructions">
+      <div class="sitebar"><div class="logo"><div class="logo-mark">🦎</div><div>Nachde Ne Saare<small>HOW TO PLAY</small></div></div><button class="btn secondary" id="btnBackFromInstructions">← Back</button></div>
+      <div class="card"><p class="eyebrow">Four moves</p><h2 class="section-title">How the round works</h2><div class="instructions-grid"><div class="step-card"><div class="step-index">01 / FRAME</div><h3>Show your upper body</h3><p>Allow camera access and keep your head, shoulders, elbows and wrists visible. Good light and a steady webcam help.</p></div><div class="step-card"><div class="step-index">02 / READ</div><h3>Study the target</h3><p>A target pose appears on the left. Use the countdown to copy the arm angles before the timer starts.</p></div><div class="step-card"><div class="step-index">03 / MATCH</div><h3>Hold above 80%</h3><p>The match bar is calculated from four joint-angle comparisons. Reach 80% and hold it for about 450 milliseconds.</p></div><div class="step-card"><div class="step-index">04 / FINISH</div><h3>Clear five rounds</h3><p>Your run ends after five successful poses. Save your score to the local leaderboard or play again immediately.</p></div></div><div class="row-actions"><span class="pill">Tip: you can change pose during a run</span></div></div>
+    </section>
+
+    <!-- Game -->
+    <section class="screen" id="screen-game">
+      <div class="sitebar"><div class="logo"><div class="logo-mark">🦎</div><div>Nachde Ne Saare<small>LIVE MATCH</small></div></div><div class="site-actions"><div class="pill">Dancer: <b id="gameUsername" style="color:var(--ink)"></b></div><div class="pill online" id="cameraStatus"><span class="dot"></span><span id="cameraStatusText">Camera standby</span></div></div></div>
+      <div class="game-top"><div class="game-top-left"><span class="round-pill" id="levelPill">Pose 1 of 5</span><span class="pill">clear at 80%</span></div><button class="btn ghost" id="btnQuitGame">Quit run</button></div>
+      <div class="game-board">
+        <section class="stage-card"><div class="stage-head"><div><p class="panel-title">TARGET POSE</p><h2 id="poseName">Loading…</h2></div><span class="target-label">copy this</span></div><div id="poseSvgHolder"></div></section>
+        <section class="cam-panel"><div class="cam-head"><p class="panel-title">YOUR CAMERA</p><span class="pill">upper body</span></div><div class="cam-stage"><video id="video" playsinline></video><canvas id="outCanvas" width="640" height="480"></canvas><div class="overlay-msg" id="overlayMsg" style="display:none"></div><div class="flash-success" id="flashSuccess" style="display:none"></div></div><div class="camera-footer"><span class="muted">Live skeleton overlay appears when tracked</span><span class="pill online">AI / LIVE</span></div></section>
+      </div>
+      <div class="game-hud"><div class="hud-stats"><div class="hud-stat">Elapsed<b id="hudTimer">0.0s</b></div><div class="hud-stat match">Match<b id="hudMatch">0%</b></div><div class="hud-stat">Cleared<b id="hudCleared">0 / 5</b></div></div><div class="hud-actions"><button class="btn secondary" id="btnSkipPose">Change pose</button></div><div class="meter-wrap"><div class="meter"><div class="meter-fill" id="meterFill"></div></div><div class="meter-label"><span>0</span><span id="thresholdLabel">80% to lock it</span><span>100</span></div><div class="err" id="gameErr" style="display:none"></div></div></div>
+    </section>
+
+    <!-- Results -->
+    <section class="screen" id="screen-results">
+      <div class="sitebar"><div class="logo"><div class="logo-mark">🦎</div><div>Nachde Ne Saare<small>RUN COMPLETE</small></div></div><div class="pill">5 / 5 cleared</div></div>
+      <div class="results-hero"><section class="card score-panel"><div class="score-kicker">Run complete</div><h2 class="score-title">Nailed it, <span id="resultsName"></span>.</h2><div class="result-big" id="resTotalTime">0.0s <small>total time</small></div><div class="row-actions"><button class="btn" id="btnSaveScore">Save &amp; view leaderboard</button><button class="btn secondary" id="btnPlayAgain">Play again</button></div></section><section class="card result-side"><div class="stat-box"><div class="val" id="resAvgAcc">0%</div><div class="lab">Avg accuracy</div></div><div class="stat-box"><div class="val" id="resLevels">0/5</div><div class="lab">Poses cleared</div></div></section></div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section class="screen" id="screen-leaderboard">
+      <div class="sitebar"><div class="logo"><div class="logo-mark">🦎</div><div>Nachde Ne Saare<small>LOCAL RANKINGS</small></div></div><button class="btn secondary" id="btnBackFromLb">← Back</button></div>
+      <div class="card"><p class="eyebrow">Top runs</p><h2 class="section-title">Beat your fastest time.</h2><p class="muted">Only fully cleared five-pose runs appear here. Data is stored in this browser’s localStorage.</p><table id="lbTable"><thead><tr><th>#</th><th>Dancer</th><th>Time</th><th>Accuracy</th><th>Cleared</th></tr></thead><tbody id="lbBody"></tbody></table><div class="err" id="lbEmpty" style="display:none">No runs saved yet — be the first to clear all five poses.</div><div class="fileinfo" id="fileInfo"></div><div class="row-actions"><button class="btn danger" id="btnClearLb">Clear local leaderboard</button></div></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js" crossorigin="anonymous"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

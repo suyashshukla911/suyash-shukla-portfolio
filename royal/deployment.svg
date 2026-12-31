@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 380">
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#554632" opacity=".42"/></pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#e4bd73" d="M0 0L6 3 0 6Z"/></marker>
+</defs>
+<rect width="540" height="380" fill="#171510" rx="12"/><rect width="540" height="380" fill="url(#grid)"/>
+<g fill="#282219" stroke="#b39158" stroke-width="1.5">
+<rect x="32" y="57" width="212" height="76" rx="7"/><rect x="296" y="57" width="212" height="76" rx="7"/>
+<rect x="105" y="177" width="330" height="76" rx="7"/>
+<rect x="32" y="304" width="212" height="48" rx="7" fill="#e4bd73"/><rect x="296" y="304" width="212" height="48" rx="7"/>
+<path fill="none" marker-end="url(#arrow)" d="M138 133V154H198V176 M402 133V154H342V176 M198 253V276H138V303 M342 253V276H402V303" marker-mid="none"/>
+<path marker-end="url(#arrow)" fill="none" d="M198 154V176"/><path marker-end="url(#arrow)" d="M342 154V176"/><path marker-end="url(#arrow)" d="M138 276V303"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="20" fill="#fff8ec" text-anchor="middle">
+<text x="270" y="34" font-family="monospace" font-size="15" letter-spacing="2" fill="#e4bd73">CANSAT / DEPLOYMENT LOGIC</text>
+<text x="138" y="89">Barometer A</text><text x="402" y="89">Barometer B</text>
+<text x="138" y="115" fill="#e4bd73">Controller A</text><text x="402" y="115" fill="#e4bd73">Controller B</text>
+<text x="270" y="207">Validate readings</text><text x="270" y="234" font-size="17">Check altitude and descent</text>
+<text x="81" y="283" font-size="15">Verified</text><text x="458" y="283" font-size="15">Both fail</text>
+<text x="138" y="335" fill="#171510">Servo release</text><text x="402" y="335">Safe mode</text>
+</g></svg>

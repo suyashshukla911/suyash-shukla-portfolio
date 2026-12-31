@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="275 219 474 586" role="img" aria-label="S">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2=".96" y2=".84">
+      <stop stop-color="#804611"/><stop offset=".34" stop-color="#eac17b"/><stop offset=".58" stop-color="#ffe7ad"/><stop offset="1" stop-color="#a86b22"/>
+    </linearGradient>
+    <linearGradient id="fold" x2=".94" y2=".55">
+      <stop stop-color="#6c3e0f"/><stop offset=".54" stop-color="#b5782d"/><stop offset="1" stop-color="#efc373"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="1" y2=".25">
+      <stop stop-color="#bf883c"/><stop offset="1" stop-color="#fff0c9"/>
+    </linearGradient>
+    <g id="half">
+      <path fill="url(#fold)" d="M714 346 646 415 504 345C469 327 433 371 477 411L447 409Q391 333 443 277C480 249 526 250 564 271Z"/>
+      <path fill="url(#edge)" d="M714 346 677 383C594 337 516 278 465 351Q510 266 714 346Z"/>
+      <path fill="url(#gold)" d="M714 346C601 301 511 273 464 352Q441 392 486 413L611 475Q741 534 677 675L635 720C682 623 636 559 579 531L453 469C371 429 369 328 455 269Q506 241 564 271Z"/>
+      <path fill="url(#fold)" d="M456 269C404 309 416 384 479 409Q442 387 468 348Q509 270 714 346L564 271Q506 241 456 269Z" opacity=".57"/>
+      <path fill="url(#edge)" d="M482 411 611 475C712 522 720 643 641 713C700 594 615 511 482 411Z"/>
+    </g>
+  </defs>
+  <use href="#half"/><use href="#half" transform="rotate(180 512 512)"/>
+</svg>

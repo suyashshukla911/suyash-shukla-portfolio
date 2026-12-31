@@ -122,7 +122,7 @@ const galleries = {
         const PROJECTS = [
             {
                 slug: 'breast-cancer-classification', domain: 'ai', category: 'AI / Healthcare ML', status: 'Completed',
-                github: 'https://github.com/suyashshukla911-ops/Breast_Cancer_Prediction',
+                github: 'https://github.com/suyashshukla911/Breast_Cancer_Prediction',
                 title: 'Breast Cancer Classification', desc: 'A supervised machine learning project classifying tumor samples as benign or malignant using a Support Vector Machine (SVM), developed during the Elevate Labs AI/ML internship.',
                 tags: ['Python', 'SVM', 'Scikit-learn', 'Feature Engineering'],
                 overview: 'A supervised machine learning project classifying tumor samples as benign or malignant using a Support Vector Machine (SVM), developed during the Elevate Labs AI/ML internship.',
@@ -136,7 +136,7 @@ const galleries = {
             },
             {
                 slug: 'churn-prediction', domain: 'ai', category: 'AI / Classification', status: 'Completed',
-                github: 'https://github.com/suyashshukla911-ops/Churn_Prediction_System',
+                github: 'https://github.com/suyashshukla911/Churn_Prediction_System',
                 title: 'Churn Prediction', desc: 'A supervised machine learning project predicting customer churn from account information and behavioural patterns, with a focus on classification and class-imbalance-aware evaluation.',
                 tags: ['Python', 'Classification', 'Scikit-learn'],
                 overview: 'A supervised machine learning project predicting customer churn from account information and behavioural patterns, with a focus on classification and class-imbalance-aware evaluation.',
@@ -150,7 +150,7 @@ const galleries = {
             },
             {
                 slug: 'tail-sitting-vtol',
-                github: 'https://github.com/suyashshukla911-ops/Vtol_Bserc',
+                github: 'https://github.com/suyashshukla911/Vtol_Bserc',
                 domain: 'ai',
                 category: 'Aerospace · Simulation & Control',
                 status: 'Completed',
@@ -177,7 +177,7 @@ const galleries = {
             },
             {
                 slug: 'fake-news-detection', domain: 'ai', category: 'AI / NLP', status: 'Completed',
-                github: 'https://github.com/suyashshukla911-ops/Fake-News-Detection-ML',
+                github: 'https://github.com/suyashshukla911/Fake-News-Detection-ML',
                 title: 'Fake News Detection', desc: 'A text classification system that identifies likely fake news articles using natural language processing and supervised machine learning, developed during my AI & Machine Learning internship at Elevate Labs.',
                 tags: ['Python', 'NLP', 'TF-IDF', 'Logistic Regression', 'Scikit-learn'],
                 overview: 'A text classification system that identifies likely fake news articles using natural language processing and supervised machine learning, developed during my AI & Machine Learning internship at Elevate Labs.',
@@ -191,7 +191,7 @@ const galleries = {
             },
             {
                 slug: 'hero-predictive-maintenance',
-                github: 'https://github.com/suyashshukla911-ops/Ola_Predictive_Maintenance',
+                github: 'https://github.com/suyashshukla911/Ola_Predictive_Maintenance',
                 domain: 'ai',
                 category: 'AI / Predictive Maintenance',
                 status: 'Completed',
@@ -209,7 +209,7 @@ const galleries = {
             },
             {
                 slug: 'stock-predictor', domain: 'ai', category: 'AI / Data', status: 'Completed',
-                github: 'https://github.com/suyashshukla911-ops/Stock_Predictor',
+                github: 'https://github.com/suyashshukla911/Stock_Predictor',
                 title: 'Stock Predictor', desc: 'A Python-based stock analysis project that combines market data, machine learning features and news sentiment to explore prediction-oriented analysis.',
                 tags: ['Python', 'Machine Learning', 'Market Data', 'Sentiment'],
                 overview: 'A Python-based stock analysis project that combines market data, machine learning features and news sentiment to explore prediction-oriented analysis.',
@@ -223,7 +223,7 @@ const galleries = {
             },
             {
                 slug: 'smart-photo-frame', domain: 'automation', category: 'IoT / Embedded', status: 'Completed',
-                github: 'https://github.com/suyashshukla911-ops/smart-photo-frame',
+                github: 'https://github.com/suyashshukla911/smart-photo-frame',
                 title: 'Smart Digital Photo Frame', desc: 'A self-contained ESP32-based digital photo frame that combines local image storage, motion sensing, audio output and remote web-based control.',
                 tags: ['ESP32', 'TFT Display', 'SD Card', 'PIR Sensor', 'MAX98357A'],
                 overview: 'A self-contained ESP32-based digital photo frame that combines local image storage, motion sensing, audio output and remote web-based control.',
@@ -251,7 +251,7 @@ const galleries = {
             },
             {
                 slug: 'college-web-scraping', domain: 'software', category: 'Software / Web', status: 'Completed',
-                github: 'https://github.com/suyashshukla911-ops/college-web-scrapper',
+                github: 'https://github.com/suyashshukla911/college-web-scrapper',
                 title: 'College Web Scraping Project', desc: 'A Python-based web scraping project that extracts structured information from a college website and transforms it into clean, reusable data.',
                 tags: ['Python', 'BeautifulSoup', 'Web Scraping', 'Data Cleaning'],
                 overview: 'A Python-based web scraping project that extracts structured information from a college website and transforms it into clean, reusable data.',
@@ -279,7 +279,7 @@ const galleries = {
             },
             {
                 slug: 'ai-sales-forecasting', domain: 'ai', category: 'AI / Data', status: 'Completed',
-                github: 'https://github.com/suyashshukla911-ops/AI-Sales-Forecasting-Dashboard',
+                github: 'https://github.com/suyashshukla911/AI-Sales-Forecasting-Dashboard',
                 title: 'AI Sales Forecasting', desc: 'A machine learning project exploring regression and time-series approaches to forecasting future sales trends from historical data.',
                 tags: ['Python', 'Pandas', 'Forecasting', 'ML'],
                 overview: 'A machine learning project exploring regression and time-series approaches to forecasting future sales trends from historical data.',
@@ -293,7 +293,7 @@ const galleries = {
             },
             {
                 slug: 'ai-study-planner', domain: 'software', category: 'Software / AI', status: 'Completed',
-                github: 'https://github.com/suyashshukla911-ops/Ai_Study_planner',
+                github: 'https://github.com/suyashshukla911/Ai_Study_planner',
                 title: 'AI Study Planner', desc: 'A study-planning tool that transforms learning goals, deadlines and available time into a structured and personalized study schedule.',
                 tags: ['Python', 'Scheduling Logic', 'Software Design'],
                 overview: 'A study-planning tool that transforms learning goals, deadlines and available time into a structured and personalized study schedule.',
@@ -307,7 +307,7 @@ const galleries = {
             },
             {
                 slug: 'chatbot', domain: 'software', category: 'Software / AI', status: 'Experimental',
-                github: 'https://github.com/suyashshukla911-ops/intern_chatbot_project',
+                github: 'https://github.com/suyashshukla911/intern_chatbot_project',
                 title: 'Conversational Chatbot', desc: 'A conversational AI prototype exploring intent recognition, response generation and basic context handling without relying on third-party LLM APIs.',
                 tags: ['Python', 'NLP', 'Conversational Design'],
                 overview: 'A conversational AI prototype exploring intent recognition, response generation and basic context handling without relying on third-party LLM APIs.',
@@ -336,7 +336,7 @@ const galleries = {
             },
             {
                 slug: 'autonomous-hackathon',
-                github: 'https://github.com/suyashshukla911-ops/Autonomous_Hackathon',
+                github: 'https://github.com/suyashshukla911/Autonomous_Hackathon',
                 domain: 'ai',
                 category: 'AI / Agentic AI',
                 status: 'Prototype',
@@ -764,6 +764,13 @@ const galleries = {
          */
         const CERTS = [
             {
+                issuer: 'Embry-Riddle Aeronautical University',
+                title: 'ERAU Remote Pilot 101',
+                images: ['media/assets/certifications/embry-riddle/certificate.webp'],
+                pdf: 'media/assets/certifications/embry-riddle/remote-pilot-101.pdf',
+                learning: 'I completed the Remote Pilot 101 training course on 30 December 2026.'
+            },
+            {
                 issuer: 'Google',
                 title: 'Google Analytics Certification',
                 images: ['media/assets/certifications/google-data-analytics/01.webp'],
@@ -852,7 +859,7 @@ const galleries = {
                 name: 'GitHub',
                 desc: 'Code & repositories',
                 logo: 'media/assets/profiles/github.webp',
-                url: 'https://github.com/suyashshukla911-ops'
+                url: 'https://github.com/suyashshukla911'
             },
             {
                 name: 'Credly',
@@ -870,7 +877,15 @@ const galleries = {
                 name: 'LinkedIn',
                 desc: 'Professional network',
                 logo: 'media/assets/profiles/linkedin.webp',
-                url: 'https://www.linkedin.com/in/suyash-shukla-765245333/'
+                url: 'https://www.linkedin.com/in/suyashshukla911/'
+            },
+            {
+                name: 'Fiverr', desc: 'Freelance services', logo: 'royal/fiverr.svg',
+                url: 'https://www.fiverr.com/suyashshukla911'
+            },
+            {
+                name: 'Tinkercad', desc: 'Circuit designs', logo: 'royal/tinkercad.svg',
+                url: 'https://www.tinkercad.com/users/2voN6wXQ2mr?type=circuits'
             }
         ];
 

@@ -869,7 +869,17 @@
 
             const actions = document.createElement('div');
             actions.className = 'cert-actions';
-            actions.appendChild(createLinkButton('Verify credential', c.verification));
+            if (c.pdf) {
+                const pdf = document.createElement('a');
+                pdf.href = c.pdf;
+                pdf.className = 'cert-action';
+                pdf.textContent = 'View certificate (PDF)';
+                pdf.target = '_blank';
+                pdf.rel = 'noopener';
+                actions.appendChild(pdf);
+            } else {
+                actions.appendChild(createLinkButton('Verify credential', c.verification));
+            }
             if ((c.images?.length || 0) > 1) {
                 const galleryButton = document.createElement('button');
                 galleryButton.type = 'button';
@@ -1327,6 +1337,38 @@
 
         const ASSOCIATION_ITEMS = [
             {
+                slug: 'cyber-iq-2026', type: 'Event', secondaryTypes: ['Leadership'],
+                badge: 'Quiz · 2026', title: 'Cyber IQ 2026', role: 'Organizer', period: '2026',
+                summary: 'I organized a cybersecurity quiz where teams worked through questions together before submitting their answers.',
+                tags: ['Cybersecurity', 'Quiz'],
+                gallery: ['media/assets/associations/events/cyber-iq/1.webp', 'media/assets/associations/events/cyber-iq/2.webp'],
+                clip: 'media/assets/associations/events/cyber-iq/quiz.mp4',
+                sections: [
+                    { title: 'Inside the quiz', body: 'In this 12-second silent clip, teams lean over their desks to compare answers as the quiz moves into another round.' }
+                ]
+            },
+            {
+                slug: 'cyberx-symposium', type: 'Event', secondaryTypes: ['Leadership'],
+                badge: 'Symposium · 2026', title: 'CyberHEX Symposium', role: 'Organizer', period: '2026',
+                summary: 'I organized the CyberHEX symposium. These photographs bring together the students and guests who took part.',
+                tags: ['Cybersecurity', 'Symposium'],
+                gallery: [1, 2, 3, 4].map(n => 'media/assets/associations/events/cyberx/' + n + '.webp'),
+                sections: [
+                    { title: 'People behind the event', body: 'The gallery pairs smaller team portraits with a group photograph of the symposium participants.' }
+                ]
+            },
+            {
+                slug: 'e-waste-awareness', type: 'Outreach', secondaryTypes: ['Event'],
+                badge: 'Outreach · JET Club', title: 'E-Waste Awareness Drive', role: 'Participant · JET Club', period: '2025',
+                summary: 'I took part in a campus drive on how to dispose of old electronics responsibly.',
+                tags: ['Electronics', 'Sustainability'],
+                gallery: ['media/assets/associations/events/e-waste/post.webp'],
+                sections: [
+                    { title: 'Campus collaboration', body: 'The Green Spartans Association at St. Joseph’s University organized the drive with Naari Circuit. JET Club joined as one of the student partners.' },
+                    { title: 'Photo and event report', body: 'Green Spartans Association · @greenspartans_sju on Instagram.' }
+                ]
+            },
+            {
                 slug: 'ieee-robotics-automation-society',
                 type: 'Association',
                 secondaryTypes: ['Leadership'],
@@ -1373,6 +1415,7 @@
                 summary: 'A two-year association with JET Club during B.Sc., including the Social Media Head role in 2025, completed before signing off from the club.',
                 tags: ['Electronics', 'Embedded', 'Robotics', 'Social Media', 'Community'],
                 gallery: [
+                    'media/assets/associations/jet-club/social.webp',
                     'media/assets/associations/jet-club/01.webp',
                     'media/assets/associations/jet-club/02.webp',
                     'media/assets/associations/jet-club/03.webp',
@@ -1387,6 +1430,7 @@
                 ],
                 sections: [
                     { title: 'Association', body: 'JET Club · Electronics Community, St. Joseph’s University' },
+                    { title: 'From the club feed', body: 'As editor and later social media head, I worked on how we shared club events with students. The first image collects posts and reels from the JET Club feed, including Shock Fest countdowns, an expert talk and committee introductions.' },
                     { title: 'Role & period', body: 'Two-year association during B.Sc. · Editor in 2024 · Social Media Head in 2025 · Completed' },
                     {
                         title: 'Contribution',
@@ -1411,7 +1455,7 @@
                 type: 'Association',
                 secondaryTypes: ['Leadership'],
                 badge: 'Association · 2026 — Present',
-                title: 'Cyber HEX',
+                title: 'CyberHEX',
                 role: 'Technical Lead · Cybersecurity Community',
                 period: '2026 — Present',
                 summary: 'Technical Lead in the cybersecurity community of the college, focused on technical direction, learning activities and community-facing initiatives.',
@@ -1425,7 +1469,7 @@
                     'media/assets/associations/cyber-hex/06.webp'
                 ],
                 sections: [
-                    { title: 'Association', body: 'Cyber HEX · Cybersecurity Community' },
+                    { title: 'Association', body: 'CyberHEX · Cybersecurity Community' },
                     { title: 'Role & period', body: 'Technical Lead · 2026 — Present' },
                     {
                         title: 'Technical leadership',
@@ -1709,7 +1753,7 @@
             }
         ];
 
-        const FEATURED_ASSOCIATION_COUNT = 3;
+        const FEATURED_ASSOCIATION_COUNT = 6;
         const associationGrid = document.getElementById('associationGrid');
         const associationFilters = document.getElementById('associationFilters');
         const associationMoreButton = document.getElementById('associationMoreButton');
@@ -1876,7 +1920,7 @@
                 ? pool
                 : pool.filter(item => associationMatchesType(item, activeAssociationFilter));
 
-            // Initial glance: show only the first three cards.
+            // Show recent events alongside the three club profiles.
             // Category filters remain available and can reveal their full category
             // even before Read More is pressed.
             const visibleItems = activeAssociationFilter === 'all' && !associationsExpanded
@@ -2006,6 +2050,16 @@
             associationDetailTitle.textContent = item.title;
             associationDetailRole.textContent = item.role;
             renderAssociationDetailSections(item);
+            if (item.clip) {
+                const video = document.createElement('video');
+                video.src = item.clip;
+                video.controls = true;
+                video.playsInline = true;
+                video.preload = 'metadata';
+                video.setAttribute('aria-label', item.title + ' — teams answering questions, silent clip');
+                video.style.cssText = 'display:block;width:min(100%,320px);max-height:55vh;margin:1rem auto;border-radius:12px;background:#111';
+                associationDetailSections.appendChild(video);
+            }
 
             currentAssociationImages = [];
             currentAssociationImageIndex = 0;
@@ -2033,6 +2087,7 @@
         }
 
         function closeAssociationDetail(updateHash = true) {
+            associationDetailSections.querySelector('video')?.pause();
             associationDetailOverlay.classList.remove('open');
             associationDetailOverlay.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('lightbox-open');
