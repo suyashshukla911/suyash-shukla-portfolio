@@ -105,7 +105,7 @@ const profileURL = name => R.find(profile => profile.name === name).url
 const profileLinks =
   '<nav class="profileLinks" aria-label="Profile shortcuts"><a href="work.html">Work ↗</a><a href="honors.html">Honors ↗</a><a href="journal.html">Journal ↗</a><a href="studio.html">Studio ↗</a>' + ['LinkedIn','GitHub'].map(name => '<a rel="me" href="'+profileURL(name)+'">'+name+' ↗</a>').join('') + '</nav>'
 const orb = `<div class="orb">${photo(portrait, 'Suyash Shukla', true)}</div>`
-const top = `<section class="spread hero"><div><small>@suyashshukla911 · Bengaluru, India</small><h1>Suyash<br><em>Shukla</em></h1><p>I’m based in Bengaluru and study AI and cybersecurity at St. Joseph’s University. I build connected devices, analyse network traffic and simulate UAV flight controls.</p>${row('<a class="gold" href="work.html">Explore my work ↗</a>' + link('labs.html', 'Try a lab'))}</div><div class="profileSide">${orb}${profileLinks}</div></section>`
+const top = `<section class="spread hero"><div><small>@suyashshukla911 · Bengaluru, India</small><h1>Suyash<br><em>Shukla</em></h1><p>I’m based in Bengaluru and study AI and cybersecurity at St. Joseph’s University. I build connected devices, analyse network traffic and simulate UAV flight controls.</p><p>Find me on GitHub and LinkedIn as @suyashshukla911.</p>${row('<a class="gold" href="work.html">Explore my work ↗</a>' + link('labs.html', 'Try a lab'))}</div><div class="profileSide">${orb}${profileLinks}</div></section>`
 const story = (i, t, r, copy) =>
   spread(
     photo(P[i].images[0], P[i].title, false, true),
@@ -650,7 +650,7 @@ for (let [id, content] of Object.entries(pages)) {
     url = base + (id === 'index' ? '' : id + '.html'),
     ogImg = base + 'media/images/og-card.png',
     desc = id === 'index'
-      ? 'Suyash Shukla (@suyashshukla911) studies AI and cybersecurity at St. Joseph’s University, Bengaluru. Explore his electronics projects and UAV simulations.'
+      ? 'Suyash Shukla (@suyashshukla911) studies AI and cybersecurity in Bengaluru. Explore his electronics projects and find his GitHub and LinkedIn profiles.'
       : str(
           content
             .replace(/<[^>]+>/g, ' ')
@@ -667,6 +667,7 @@ for (let [id, content] of Object.entries(pages)) {
           name: 'Suyash Shukla',
           alternateName: ['suyashshukla911', 'Suyash Shukla Portfolio'],
           url: siteRoot,
+          image: siteRoot + 'royal/icon-512.png',
           publisher: { '@id': siteRoot + '#person' },
         },
         {
@@ -680,12 +681,12 @@ for (let [id, content] of Object.entries(pages)) {
           '@type': 'Person',
           '@id': siteRoot + '#person',
           name: 'Suyash Shukla',
-          alternateName: ['suyashshukla911'],
+          alternateName: ['suyashshukla911', 'Suyash Shukla 911'],
           url: base,
           image: base + portrait,
           givenName: 'Suyash', familyName: 'Shukla', identifier: 'suyashshukla911',
           affiliation: { '@type': 'CollegeOrUniversity', name: 'St. Joseph’s University, Bengaluru' },
-          description: 'Suyash Shukla (GitHub: suyashshukla911) is based in Bengaluru, India, building connected electronics/IoT devices, cybersecurity and network traffic tools, AI applications, and aerospace flight control simulations.',
+          description: 'Suyash Shukla uses @suyashshukla911 on GitHub and LinkedIn. He is based in Bengaluru, India, building connected electronics/IoT devices, cybersecurity and network traffic tools, AI applications, and aerospace flight control simulations.',
           homeLocation: { '@type': 'Place', name: 'Bengaluru, India' },
           knowsAbout: ['Electronics', 'Cybersecurity', 'Artificial Intelligence', 'Aerospace Engineering', 'Embedded Systems', 'Network Traffic Analysis', 'IoT', 'ESP32', 'Python'],
           sameAs: R.map((x) => x.url.replace(/\?WT\..*$/, '')),
@@ -700,7 +701,7 @@ ${id === '404' ? '<base href="' + base + '"><meta name="robots" content="noindex
 <meta name="description" content="${desc}"><meta name="author" content="Suyash Shukla"><meta name="theme-color" content="#0B0E16"><link rel="canonical" href="${url}">
 <meta property="og:site_name" content="Suyash Shukla"><meta property="og:title" content="${title}"><meta property="og:url" content="${url}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:image" content="${ogImg}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Suyash Shukla — Electronics, Cybersecurity, AI & Aerospace">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${ogImg}">
-<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="royal/favicon-48x48.png"><link rel="icon" type="image/png" sizes="96x96" href="royal/favicon-96x96.png"><link rel="icon" type="image/png" sizes="192x192" href="royal/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="royal/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="icon" type="image/png" sizes="96x96" href="https://suyashshukla911.github.io/royal/favicon-96x96.png"><link rel="me" href="https://github.com/suyashshukla911"><link rel="me" href="https://www.linkedin.com/in/suyashshukla911/"><link rel="apple-touch-icon" sizes="180x180" href="royal/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <script>try{document.documentElement.dataset.theme=localStorage.theme||'dark'}catch{}</script>
 <link rel="preload" href="royal/fonts/dm-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -715,16 +716,19 @@ ${id === '404' ? '<base href="' + base + '"><meta name="robots" content="noindex
 </body></html>`,
   )
 }
-write(
-  'sitemap.xml',
-  '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-    Object.keys(pages)
-      .filter((k) => k !== '404' && !detailTitles[k])
-      .map((k) => '<url><loc>' + base + (k === 'index' ? '' : k + '.html') + '</loc></url>')
-      .join('') +
-    ['AI/chessmind/web/index.html','games/aerostrike/build/web/index.html','games/dance/index.html'].map(path=>'<url><loc>'+base+path+'</loc></url>').join('') +
-    '</urlset>',
-)
+const sitemapUrls = Object.keys(pages)
+  .filter(k => k !== '404' && !detailTitles[k])
+  .map(k => k === 'index' ? '' : k + '.html')
+  .concat(['AI/chessmind/web/index.html', 'games/aerostrike/build/web/index.html', 'games/dance/index.html'])
+  .map(path => base + path)
+write('sitemap.txt', sitemapUrls.join('\n') + '\n')
+write('sitemap.xml', [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...sitemapUrls.map(url => '  <url><loc>' + url.replaceAll('&', '&amp;') + '</loc></url>'),
+  '</urlset>',
+  '',
+].join('\n'))
 write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + base + 'sitemap.xml\n')
 write('.nojekyll', '')
 console.log(Object.keys(pages).length, thumbs.size)
