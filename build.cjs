@@ -26,6 +26,7 @@ const nav = {
   entrepreneurship: 'Entrepreneurship',
   contact: 'Contact',
 }
+const siteRoot = new URL('/', base).href
 const pages = {},
   thumbs = new Map(),
   str = (s) => String(s).replaceAll('"', '&quot;'),
@@ -100,10 +101,11 @@ const reveal = spread(
   'Motion design · CyberHEX',
 )
 const form = `<form id="connect" method="post" action="/contact"><label>Name<input required name="name" autocomplete="name" maxlength="100"></label><label>Email<input required name="email" autocomplete="email" type="email" maxlength="200"></label><label>Topic<select name="topic">${['Collaboration', 'Internship', 'Project question', 'Special Mewa Laddoo', 'Other'].map((t) => '<option>' + t + '</option>').join('')}</select></label><label>Message<textarea required name="message" rows="4" maxlength="3000"></textarea></label><input type="checkbox" name="botcheck" hidden tabindex="-1"><label><input required type="checkbox" name="consent"> I agree to share my details with Suyash for a reply.</label><button class="gold" type="submit" disabled>Submit</button><output aria-live="polite"></output></form>`
+const profileURL = name => R.find(profile => profile.name === name).url
 const profileLinks =
-  '<nav class="profileLinks" aria-label="Profile shortcuts"><a href="work.html">Work ↗</a><a href="honors.html">Honors ↗</a><a href="journal.html">Journal ↗</a><a href="studio.html">Studio ↗</a></nav>'
+  '<nav class="profileLinks" aria-label="Profile shortcuts"><a href="work.html">Work ↗</a><a href="honors.html">Honors ↗</a><a href="journal.html">Journal ↗</a><a href="studio.html">Studio ↗</a>' + ['LinkedIn','GitHub'].map(name => '<a rel="me" href="'+profileURL(name)+'">'+name+' ↗</a>').join('') + '</nav>'
 const orb = `<div class="orb">${photo(portrait, 'Suyash Shukla', true)}</div>`
-const top = `<section class="spread hero"><div><small>Electronics / Cybersecurity / AI</small><h1>Suyash<br><em>Shukla</em></h1><p>I build connected devices, study network traffic and test flight controls in simulation.</p>${row('<a class="gold" href="work.html">Explore my work ↗</a>' + link('labs.html', 'Try a lab'))}</div><div class="profileSide">${orb}${profileLinks}</div></section>`
+const top = `<section class="spread hero"><div><small>@suyashshukla911 · Bengaluru, India</small><h1>Suyash<br><em>Shukla</em></h1><p>I’m based in Bengaluru and study AI and cybersecurity at St. Joseph’s University. I build connected devices, analyse network traffic and simulate UAV flight controls.</p>${row('<a class="gold" href="work.html">Explore my work ↗</a>' + link('labs.html', 'Try a lab'))}</div><div class="profileSide">${orb}${profileLinks}</div></section>`
 const story = (i, t, r, copy) =>
   spread(
     photo(P[i].images[0], P[i].title, false, true),
@@ -644,11 +646,11 @@ const search =
     .join('') +
   stories.map((a) => link('experience.html#' + a.slug, a.title)).join('')
 for (let [id, content] of Object.entries(pages)) {
-  let title = id === 'index' ? 'Suyash Shukla · Electronics, Cybersecurity & AI' : (detailTitles[id] || nav[id]) + ' · Suyash Shukla',
+  let title = id === 'index' ? 'Suyash Shukla (@suyashshukla911) · Electronics, Cybersecurity & AI' : (detailTitles[id] || nav[id]) + ' · Suyash Shukla',
     url = base + (id === 'index' ? '' : id + '.html'),
     ogImg = base + 'media/images/og-card.png',
     desc = id === 'index'
-      ? 'Suyash Shukla (suyashshukla911) — Bengaluru-based Electronics, Cybersecurity, AI & Aerospace builder. Explore connected devices, network traffic analysis, UAV flight control sims, GitHub & LinkedIn.'
+      ? 'Suyash Shukla (@suyashshukla911) studies AI and cybersecurity at St. Joseph’s University, Bengaluru. Explore his electronics projects and UAV simulations.'
       : str(
           content
             .replace(/<[^>]+>/g, ' ')
@@ -661,20 +663,28 @@ for (let [id, content] of Object.entries(pages)) {
       '@graph': [
         {
           '@type': 'WebSite',
-          '@id': base + '#website',
+          '@id': siteRoot + '#website',
           name: 'Suyash Shukla',
           alternateName: ['suyashshukla911', 'Suyash Shukla Portfolio'],
-          url: base,
-          publisher: { '@id': base + '#person' },
+          url: siteRoot,
+          publisher: { '@id': siteRoot + '#person' },
+        },
+        {
+          '@type': id === 'index' ? 'ProfilePage' : 'WebPage',
+          '@id': url + '#page', url, name: title, description: desc,
+          isPartOf: { '@id': siteRoot + '#website' },
+          author: { '@id': siteRoot + '#person' },
+          ...(id === 'index' ? { mainEntity: { '@id': siteRoot + '#person' } } : {}),
         },
         {
           '@type': 'Person',
-          '@id': base + '#person',
+          '@id': siteRoot + '#person',
           name: 'Suyash Shukla',
           alternateName: ['suyashshukla911'],
           url: base,
           image: base + portrait,
-          jobTitle: 'Electronics, Cybersecurity & AI Builder',
+          givenName: 'Suyash', familyName: 'Shukla', identifier: 'suyashshukla911',
+          affiliation: { '@type': 'CollegeOrUniversity', name: 'St. Joseph’s University, Bengaluru' },
           description: 'Suyash Shukla (GitHub: suyashshukla911) is based in Bengaluru, India, building connected electronics/IoT devices, cybersecurity and network traffic tools, AI applications, and aerospace flight control simulations.',
           homeLocation: { '@type': 'Place', name: 'Bengaluru, India' },
           knowsAbout: ['Electronics', 'Cybersecurity', 'Artificial Intelligence', 'Aerospace Engineering', 'Embedded Systems', 'Network Traffic Analysis', 'IoT', 'ESP32', 'Python'],
@@ -688,9 +698,9 @@ for (let [id, content] of Object.entries(pages)) {
 <html lang="en"><head><meta charset="utf-8"><meta name="google-site-verification" content="8M-WcKeMFiwIDT9rzRY4k9oSmZK5xqDNGiPmsR6jCeo"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${id === '404' ? '<base href="' + base + '"><meta name="robots" content="noindex">' : ''}${detailTitles[id]?'<meta name="robots" content="noindex">':''}<title>${title}</title>
 <meta name="description" content="${desc}"><meta name="author" content="Suyash Shukla"><meta name="theme-color" content="#0B0E16"><link rel="canonical" href="${url}">
-<meta property="og:site_name" content="Suyash Shukla"><meta property="og:title" content="${title}"><meta property="og:url" content="${url}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:image" content="${ogImg}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Suyash Shukla — Electronics, Cybersecurity, AI & Aerospace">
+<meta property="og:site_name" content="Suyash Shukla"><meta property="og:title" content="${title}"><meta property="og:url" content="${url}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:image" content="${ogImg}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Suyash Shukla — Electronics, Cybersecurity, AI & Aerospace">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${ogImg}">
-<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="royal/crest.svg?v=2"><link rel="icon" type="image/png" sizes="48x48" href="royal/favicon-48x48.png"><link rel="icon" type="image/png" sizes="96x96" href="royal/favicon-96x96.png"><link rel="icon" type="image/png" sizes="192x192" href="royal/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="royal/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="royal/favicon-48x48.png"><link rel="icon" type="image/png" sizes="96x96" href="royal/favicon-96x96.png"><link rel="icon" type="image/png" sizes="192x192" href="royal/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="royal/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <script>try{document.documentElement.dataset.theme=localStorage.theme||'dark'}catch{}</script>
 <link rel="preload" href="royal/fonts/dm-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
